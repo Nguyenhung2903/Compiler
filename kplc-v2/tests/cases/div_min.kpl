@@ -1,0 +1,6 @@
+program divmin;
+var x : integer;
+    y : integer;
+begin
+x := (0 - 2147483647 - 1) / (0 - 1); call WRITEI(x); call WRITELN
+end.

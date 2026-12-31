@@ -1,0 +1,7 @@
+program FoldDemo;
+var x : integer;
+begin
+  x := 10 + 20;
+  call WRITEI(x);
+  call WRITELN
+end.

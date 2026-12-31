@@ -1,0 +1,6 @@
+program spillmul;
+var x : integer;
+    y : integer;
+begin
+x := READI + (READI + (READI + (READI + (READI + (READI * 4))))); call WRITEI(x); call WRITELN
+end.

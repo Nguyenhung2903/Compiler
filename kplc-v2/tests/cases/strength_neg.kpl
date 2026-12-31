@@ -1,0 +1,6 @@
+program strengthneg;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y * 16; call WRITEI(x); call WRITELN
+end.

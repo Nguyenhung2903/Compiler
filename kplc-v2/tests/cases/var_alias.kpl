@@ -1,0 +1,7 @@
+program varalias;
+var x : integer;
+procedure P(var a : integer; var b : integer);
+begin a := 1; b := a + 2 end;
+begin
+x := 5; call P(x,x); call WRITEI(x); call WRITELN
+end.

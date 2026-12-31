@@ -1,0 +1,10 @@
+program staticlink;
+var x : integer;
+procedure Outer(var a : integer);
+var tmp : integer;
+procedure Inner;
+begin tmp := tmp + a; a := tmp end;
+begin tmp := 10; call Inner end;
+begin
+x := 3; call Outer(x); call WRITEI(x); call WRITELN
+end.

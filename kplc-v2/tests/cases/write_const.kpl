@@ -1,0 +1,6 @@
+program writeconst;
+var x : integer;
+    y : integer;
+begin
+call WRITEI(123456789); call WRITELN
+end.

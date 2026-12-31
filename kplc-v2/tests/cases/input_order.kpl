@@ -1,0 +1,6 @@
+program inputorder;
+var x : integer;
+    y : integer;
+begin
+x := READI - READI; y := READI / READI; call WRITEI(x); call WRITELN; call WRITEI(y); call WRITELN
+end.

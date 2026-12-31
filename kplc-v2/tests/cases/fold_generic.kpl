@@ -1,0 +1,6 @@
+program foldgeneric;
+var x : integer;
+    y : integer;
+begin
+call WRITEI(10 + 20); call WRITELN
+end.

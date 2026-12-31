@@ -1,0 +1,6 @@
+program chario;
+var c : char;
+    d : char;
+begin
+c := READC; d := c; call WRITEC(d); call WRITELN
+end.

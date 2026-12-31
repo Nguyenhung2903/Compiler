@@ -1,0 +1,6 @@
+program strengthpos;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y * 4; call WRITEI(x); call WRITELN
+end.

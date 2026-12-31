@@ -1,0 +1,7 @@
+program arrays;
+var a : array(.4.) of integer;
+    m : array(.2.) of array(.2.) of integer;
+    i : integer;
+begin
+i := 1; a(.i + 1.) := 12; a(.1.) := 7; m(.i.)(.1.) := a(.2.) + a(.1.); call WRITEI(m(.1.)(.1.)); call WRITELN
+end.

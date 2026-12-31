@@ -1,0 +1,6 @@
+program largeconst;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y + 1000000000; call WRITEI(x); call WRITELN
+end.

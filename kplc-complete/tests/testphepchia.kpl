@@ -1,0 +1,4 @@
+PROGRAM testphepchia;
+BEGIN
+    CALL WRITEI(100 - 20 * 3 + 40 / 5);
+END.

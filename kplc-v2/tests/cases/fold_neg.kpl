@@ -1,0 +1,6 @@
+program foldneg;
+var x : integer;
+    y : integer;
+begin
+x := -10; call WRITEI(x); call WRITELN
+end.

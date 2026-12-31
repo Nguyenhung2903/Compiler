@@ -1,0 +1,6 @@
+program overflowmul;
+var x : integer;
+    y : integer;
+begin
+x := 1073741824 * 4; call WRITEI(x); call WRITELN
+end.

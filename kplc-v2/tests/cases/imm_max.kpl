@@ -1,0 +1,6 @@
+program immmax;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y + 2047; call WRITEI(x); call WRITELN
+end.

@@ -1,0 +1,492 @@
+[
+  {
+    "name": "swap",
+    "source": "examples/swap.kpl",
+    "input": "3\n7\n",
+    "expected": "7\n3",
+    "vm": true,
+    "category": "Swap",
+    "patterns": [
+      "memory",
+      "io"
+    ]
+  },
+  {
+    "name": "fold_add",
+    "source": "tests/cases/fold_add.kpl",
+    "input": "",
+    "expected": "30",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds",
+      "memory"
+    ]
+  },
+  {
+    "name": "fold_sub",
+    "source": "tests/cases/fold_sub.kpl",
+    "input": "",
+    "expected": "-13",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds"
+    ]
+  },
+  {
+    "name": "fold_mul",
+    "source": "tests/cases/fold_mul.kpl",
+    "input": "",
+    "expected": "42",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds"
+    ]
+  },
+  {
+    "name": "fold_div",
+    "source": "tests/cases/fold_div.kpl",
+    "input": "",
+    "expected": "5",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds"
+    ]
+  },
+  {
+    "name": "fold_neg",
+    "source": "tests/cases/fold_neg.kpl",
+    "input": "",
+    "expected": "-10",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds"
+    ]
+  },
+  {
+    "name": "nested_fold",
+    "source": "tests/cases/nested_fold.kpl",
+    "input": "",
+    "expected": "70",
+    "vm": true,
+    "category": "Nested folding",
+    "patterns": []
+  },
+  {
+    "name": "fold_generic",
+    "source": "tests/cases/fold_generic.kpl",
+    "input": "",
+    "expected": "30",
+    "vm": true,
+    "category": "Constant folding",
+    "patterns": [
+      "folds"
+    ]
+  },
+  {
+    "name": "immediate",
+    "source": "tests/cases/immediate.kpl",
+    "input": "5\n",
+    "expected": "15",
+    "vm": true,
+    "category": "Immediate",
+    "patterns": [
+      "immediate"
+    ]
+  },
+  {
+    "name": "subtract",
+    "source": "tests/cases/subtract.kpl",
+    "input": "5\n",
+    "expected": "-5",
+    "vm": true,
+    "category": "Immediate",
+    "patterns": [
+      "immediate"
+    ]
+  },
+  {
+    "name": "strength_pos",
+    "source": "tests/cases/strength_pos.kpl",
+    "input": "7\n",
+    "expected": "28",
+    "vm": true,
+    "category": "Strength",
+    "patterns": [
+      "strength"
+    ]
+  },
+  {
+    "name": "strength_neg",
+    "source": "tests/cases/strength_neg.kpl",
+    "input": "-7\n",
+    "expected": "-112",
+    "vm": true,
+    "category": "Strength",
+    "patterns": [
+      "strength"
+    ]
+  },
+  {
+    "name": "copy_value",
+    "source": "tests/cases/copy_value.kpl",
+    "input": "42\n",
+    "expected": "42",
+    "vm": true,
+    "category": "Memory",
+    "patterns": [
+      "memory",
+      "io"
+    ]
+  },
+  {
+    "name": "write_const",
+    "source": "tests/cases/write_const.kpl",
+    "input": "",
+    "expected": "123456789",
+    "vm": true,
+    "category": "IO",
+    "patterns": [
+      "io"
+    ]
+  },
+  {
+    "name": "char_io",
+    "source": "tests/cases/char_io.kpl",
+    "input": "Q",
+    "expected": "Q",
+    "vm": true,
+    "category": "IO",
+    "patterns": [
+      "memory",
+      "io"
+    ]
+  },
+  {
+    "name": "imm_min",
+    "source": "tests/cases/imm_min.kpl",
+    "input": "5\n",
+    "expected": "-2043",
+    "vm": true,
+    "category": "Immediate boundary",
+    "patterns": []
+  },
+  {
+    "name": "imm_max",
+    "source": "tests/cases/imm_max.kpl",
+    "input": "5\n",
+    "expected": "2052",
+    "vm": true,
+    "category": "Immediate boundary",
+    "patterns": []
+  },
+  {
+    "name": "imm_out",
+    "source": "tests/cases/imm_out.kpl",
+    "input": "5\n",
+    "expected": "2053",
+    "vm": true,
+    "category": "Immediate boundary",
+    "patterns": []
+  },
+  {
+    "name": "large_const",
+    "source": "tests/cases/large_const.kpl",
+    "input": "5\n",
+    "expected": "1000000005",
+    "vm": true,
+    "category": "Immediate boundary",
+    "patterns": []
+  },
+  {
+    "name": "input_order",
+    "source": "tests/cases/input_order.kpl",
+    "input": "10\n3\n10\n3\n",
+    "expected": "7\n3",
+    "vm": true,
+    "category": "Side effects",
+    "patterns": []
+  },
+  {
+    "name": "spill",
+    "source": "tests/cases/spill.kpl",
+    "input": "1\n2\n3\n4\n5\n6\n",
+    "expected": "21",
+    "vm": true,
+    "category": "Spill",
+    "patterns": []
+  },
+  {
+    "name": "spill_immed",
+    "source": "tests/cases/spill_immed.kpl",
+    "input": "1\n2\n3\n4\n5\n6\n",
+    "expected": "31",
+    "vm": true,
+    "category": "Spill/reload",
+    "patterns": [
+      "immediate"
+    ]
+  },
+  {
+    "name": "spill_mul",
+    "source": "tests/cases/spill_mul.kpl",
+    "input": "1\n2\n3\n4\n5\n6\n",
+    "expected": "39",
+    "vm": true,
+    "category": "Spill/reload",
+    "patterns": [
+      "strength"
+    ]
+  },
+  {
+    "name": "div_zero",
+    "source": "tests/cases/div_zero.kpl",
+    "input": "",
+    "expected": "DIV_ZERO",
+    "vm": true,
+    "category": "Runtime error",
+    "patterns": []
+  },
+  {
+    "name": "overflow_add",
+    "source": "tests/cases/overflow_add.kpl",
+    "input": "",
+    "expected": "-2147483648",
+    "vm": false,
+    "category": "RV32 wrap",
+    "patterns": []
+  },
+  {
+    "name": "overflow_mul",
+    "source": "tests/cases/overflow_mul.kpl",
+    "input": "",
+    "expected": "0",
+    "vm": false,
+    "category": "RV32 wrap",
+    "patterns": []
+  },
+  {
+    "name": "div_min",
+    "source": "tests/cases/div_min.kpl",
+    "input": "",
+    "expected": "-2147483648",
+    "vm": false,
+    "category": "RV32 division",
+    "patterns": []
+  },
+  {
+    "name": "neg_min",
+    "source": "tests/cases/neg_min.kpl",
+    "input": "",
+    "expected": "-2147483648",
+    "vm": false,
+    "category": "RV32 wrap",
+    "patterns": []
+  },
+  {
+    "name": "flow",
+    "source": "tests/cases/flow.kpl",
+    "input": "",
+    "expected": "25",
+    "vm": true,
+    "category": "Control flow",
+    "patterns": []
+  },
+  {
+    "name": "branch_small",
+    "source": "tests/cases/branch_small.kpl",
+    "input": "3\n7\n",
+    "expected": "1",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "branch_gt",
+    "source": "tests/cases/branch_gt.kpl",
+    "input": "7\n3\n",
+    "expected": "1",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "branch_le",
+    "source": "tests/cases/branch_le.kpl",
+    "input": "3\n3\n",
+    "expected": "1",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "branch_ge",
+    "source": "tests/cases/branch_ge.kpl",
+    "input": "3\n7\n",
+    "expected": "",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "branch_eq",
+    "source": "tests/cases/branch_eq.kpl",
+    "input": "5\n5\n",
+    "expected": "1",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "branch_ne",
+    "source": "tests/cases/branch_ne.kpl",
+    "input": "5\n5\n",
+    "expected": "",
+    "vm": true,
+    "category": "Branch fusion",
+    "patterns": [
+      "branch"
+    ]
+  },
+  {
+    "name": "arrays",
+    "source": "tests/cases/arrays.kpl",
+    "input": "",
+    "expected": "19",
+    "vm": true,
+    "category": "Arrays/address",
+    "patterns": []
+  },
+  {
+    "name": "large_frame",
+    "source": "tests/cases/large_frame.kpl",
+    "input": "42\n",
+    "expected": "42",
+    "vm": true,
+    "category": "Large offsets",
+    "patterns": []
+  },
+  {
+    "name": "live_call",
+    "source": "tests/cases/live_call.kpl",
+    "input": "",
+    "expected": "7\n99",
+    "vm": true,
+    "category": "Call/side effects",
+    "patterns": []
+  },
+  {
+    "name": "nested_calls",
+    "source": "tests/cases/nested_calls.kpl",
+    "input": "",
+    "expected": "8",
+    "vm": true,
+    "category": "Nested calls",
+    "patterns": []
+  },
+  {
+    "name": "static_link",
+    "source": "tests/cases/static_link.kpl",
+    "input": "",
+    "expected": "13",
+    "vm": true,
+    "category": "Static link/VAR",
+    "patterns": []
+  },
+  {
+    "name": "var_alias",
+    "source": "tests/cases/var_alias.kpl",
+    "input": "",
+    "expected": "3",
+    "vm": true,
+    "category": "Aliasing",
+    "patterns": []
+  },
+  {
+    "name": "original1",
+    "source": "../kplc-complete/tests/example1.kpl",
+    "input": "",
+    "expected": "",
+    "vm": true,
+    "category": "Original KPL",
+    "patterns": []
+  },
+  {
+    "name": "original2",
+    "source": "../kplc-complete/tests/example2.kpl",
+    "input": "",
+    "expected": "1\n2\n6\n24\n120\n720\n5040",
+    "vm": true,
+    "category": "Original KPL",
+    "patterns": []
+  },
+  {
+    "name": "original5",
+    "source": "../kplc-complete/tests/example5.kpl",
+    "input": "",
+    "expected": "",
+    "vm": true,
+    "category": "Original KPL",
+    "patterns": []
+  },
+  {
+    "name": "original6",
+    "source": "../kplc-complete/tests/example6.kpl",
+    "input": "",
+    "expected": "",
+    "vm": true,
+    "category": "Original KPL",
+    "patterns": []
+  },
+  {
+    "name": "original7",
+    "source": "../kplc-complete/tests/example7.kpl",
+    "input": "",
+    "expected": "1\n2\n3\n4\n5\n6\n7",
+    "vm": true,
+    "category": "Original KPL",
+    "patterns": []
+  },
+  {
+    "name": "original8",
+    "source": "../kplc-complete/tests/example8.kpl",
+    "input": "2\n2\n2\n1\n2\n3\n4\n5\n6\n7\n8\n",
+    "expected": "36",
+    "vm": true,
+    "category": "Original arrays",
+    "patterns": []
+  },
+  {
+    "name": "original9",
+    "source": "../kplc-complete/tests/example9.kpl",
+    "input": "10\n4\n",
+    "expected": "20\n20",
+    "vm": true,
+    "category": "Original static link",
+    "patterns": []
+  },
+  {
+    "name": "original3",
+    "source": "../kplc-complete/tests/example3.kpl",
+    "input": "a\nb\nc\nd\n",
+    "vm_input": "abcd",
+    "expected": "a    b    c    d\n1113\n2212\n3132\n\n1112\n2213\n3123\n4312\n5131\n6232\n7112\n\n1113\n2212\n3132\n4313\n5121\n6223\n7113\n8412\n9132\n10231\n11121\n12332\n13113\n14212\n15132",
+    "vm": true,
+    "category": "Original Hanoi/READC",
+    "patterns": []
+  }
+]

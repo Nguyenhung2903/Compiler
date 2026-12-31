@@ -1,0 +1,11 @@
+program livecall;
+var x : integer;
+    y : integer;
+function F : integer;
+begin
+  y := 99;
+  F := 2
+end;
+begin
+y := 5; x := y + F; call WRITEI(x); call WRITELN; call WRITEI(y); call WRITELN
+end.

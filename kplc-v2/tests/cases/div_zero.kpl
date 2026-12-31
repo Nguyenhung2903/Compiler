@@ -1,0 +1,6 @@
+program divzero;
+var x : integer;
+    y : integer;
+begin
+x := 10 / 0; call WRITEI(x)
+end.

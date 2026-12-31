@@ -1,0 +1,5 @@
+program branchge;
+
+begin
+if READI >= READI then call WRITEI(1)
+end.

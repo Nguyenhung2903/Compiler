@@ -1,0 +1,6 @@
+program immout;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y + 2048; call WRITEI(x); call WRITELN
+end.

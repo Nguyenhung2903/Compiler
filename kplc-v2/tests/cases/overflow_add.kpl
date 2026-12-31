@@ -1,0 +1,6 @@
+program overflowadd;
+var x : integer;
+    y : integer;
+begin
+x := 2147483647 + 1; call WRITEI(x); call WRITELN
+end.

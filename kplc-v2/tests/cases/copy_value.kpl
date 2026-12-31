@@ -1,0 +1,6 @@
+program copyvalue;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y; call WRITEI(x); call WRITELN
+end.

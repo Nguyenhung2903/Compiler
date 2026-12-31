@@ -1,0 +1,6 @@
+program foldmul;
+var x : integer;
+    y : integer;
+begin
+x := 7 * 6; call WRITEI(x); call WRITELN
+end.

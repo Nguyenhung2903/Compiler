@@ -1,0 +1,7 @@
+program nestedcalls;
+var x : integer;
+function F(n : integer) : integer;
+begin F := n + 1 end;
+begin
+x := F(F(3)) + F(2); call WRITEI(x); call WRITELN
+end.

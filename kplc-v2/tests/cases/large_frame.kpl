@@ -1,0 +1,6 @@
+program largeframe;
+var a : array(.600.) of integer;
+    x : integer;
+begin
+a(.599.) := READI; x := a(.599.); call WRITEI(x); call WRITELN
+end.

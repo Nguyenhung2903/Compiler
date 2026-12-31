@@ -1,0 +1,6 @@
+program folddiv;
+var x : integer;
+    y : integer;
+begin
+x := 17 / 3; call WRITEI(x); call WRITELN
+end.

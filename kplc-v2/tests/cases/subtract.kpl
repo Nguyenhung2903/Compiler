@@ -1,0 +1,6 @@
+program subtract;
+var x : integer;
+    y : integer;
+begin
+y := READI; x := y - 10; call WRITEI(x); call WRITELN
+end.

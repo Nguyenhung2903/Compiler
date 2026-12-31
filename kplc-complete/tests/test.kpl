@@ -1,0 +1,4 @@
+PROGRAM Test;
+BEGIN
+    CALL WRITEI(10 + 20 * 3);
+END.

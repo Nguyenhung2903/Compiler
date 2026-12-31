@@ -1,0 +1,6 @@
+program spillimmed;
+var x : integer;
+    y : integer;
+begin
+x := READI + (READI + (READI + (READI + (READI + (READI + 10))))); call WRITEI(x); call WRITELN
+end.
