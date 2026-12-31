@@ -1,0 +1,50 @@
+\subsection{Điều kiện và vòng lặp}
+V1 tính Boolean 0/1 rồi FJ nhảy khi bằng 0. V2 có thể gộp compare;FJ thành nhánh trực tiếp khi nhóm hợp lệ và tầm nhảy được bảo đảm. Đặt l, r là toán hạng trái, phải; d là kết quả.
+\par
+{\small\begin{tabularx}{\linewidth}{|p{19mm}|Y|p{45mm}|}\hline
+\rowcolor{TableHead}\textbf{Điều kiện}&\textbf{V1 tạo d, sau đó beq d,zero,Else}&\textbf{V2 nhánh khi sai}\\\hline
+$a=b$ & xor d,l,r; seqz d,d & bne l,r,Else\\\hline
+$a\ne b$ & xor d,l,r; snez d,d & beq l,r,Else\\\hline
+$a<b$ & slt d,l,r & bge l,r,Else\\\hline
+$a\le b$ & slt d,r,l; xori d,d,1 & blt r,l,Else\\\hline
+$a>b$ & slt d,r,l & bge r,l,Else\\\hline
+$a\ge b$ & slt d,l,r; xori d,d,1 & blt l,r,Else\\\hline
+\end{tabularx}}
+KPL dùng ký hiệu khác là \code{!=}; bảng dùng $\ne$ để thể hiện ý nghĩa toán học.
+
+\par\noindent
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\textbf{Khuôn IF/ELSE}
+\begin{lstlisting}
+<tinh dieu kien>
+beq dieu_kien, zero, Else
+<nhanh THEN>
+j EndIf
+Else:
+<nhanh ELSE>
+EndIf:
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\textbf{Khuôn WHILE}
+\begin{lstlisting}
+Loop:
+<tinh dieu kien>
+beq dieu_kien, zero, EndLoop
+<than vong lap>
+j Loop
+EndLoop:
+\end{lstlisting}
+\end{minipage}\par
+FOR hiện tại gán giá trị đầu, kiểm tra $i\le hi$, chạy thân rồi tăng i thêm 1. Parser giữ địa chỉ biến điều khiển bằng CV; cuối vòng DCT 1 bỏ địa chỉ đó. Điểm quay lại nằm trước mã biểu thức hi nên giới hạn được tính lại mỗi lần. Chưa hỗ trợ DOWNTO. Các khuôn trên là mô tả cấu trúc; tên thanh ghi thật do cache quyết định.
+
+Parser tạo J/FJ với đích chưa biết rồi backpatch. V1/V2 đặt nhãn \code{kpl_label_<pc>} theo chỉ số CodeBlock, chỉ cho đích nhảy thực sự. Flush tại ranh giới điều khiển đưa các đường vào về ô chuẩn thống nhất.
+
+\subsection{Gọi thủ tục, tham trị và tham biến}
+\textbf{Bên gọi:} chuẩn bị vùng staging theo INT/DCT của IR, tính đối số từ trái sang phải; tham trị đặt giá trị, VAR đặt địa chỉ byte. Cache được flush trước khi gọi. a0 trỏ đối số thứ nhất, các đối số tiếp theo tại a0-4i; a1 là static link; \code{jal ra, kpl_proc_NAME_entry} chuyển điều khiển.
+
+\textbf{Bên được gọi:} prologue cấp frame, lưu fp cũ/ra/static link rồi chép đối số i vào fp-4(4+i). Vì đối số nằm trong RAM staging nên không giới hạn ở tám tham số theo số thanh ghi a. VAR được sao chép nguyên địa chỉ; đọc VAR gồm lấy địa chỉ rồi đọc gián tiếp, ghi VAR lấy địa chỉ rồi sw qua đó.
+
+\textbf{Hàm:} gán tên hàm ghi ô kết quả q=0; epilogue nạp ô này vào a0. Bên gọi đưa a0 trở lại cache. Toán hạng sống qua CALL đã được flush, tránh bị các thanh ghi t của callee ghi đè. Mỗi lời gọi tạo frame riêng nên hỗ trợ đệ quy trong giới hạn bộ nhớ.
+\source{\path{parser.c}: các hàm compile... cho IF/WHILE/FOR và đối số. V1/V2: case CALL, FJ; V2: tryBranchFusion().}
+\nextpage

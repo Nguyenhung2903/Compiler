@@ -1,0 +1,41 @@
+\subsection{Mảng}
+Offset Symbol Table và độ dời mảng trong IR tính theo WORD. Vì ô native của backend đi xuống bộ nhớ, với địa chỉ gốc B và độ dời k theo WORD:
+\[
+\operatorname{addr}(k)=B-4k.
+\]
+Mảng nhiều chiều tính độ dời tuyến tính theo kích thước từng phần tử; ví dụ hai chiều có hàng dài n thì k=i n+j. Phép cộng địa chỉ trong \code{binary()} nhận diện bằng kind=1, dịch độ dời trái hai bit rồi trừ khỏi địa chỉ gốc.
+
+Ví dụ sau là khuôn gán phần tử, giả sử t3 chứa B và t4 chứa k:
+\begin{lstlisting}
+slli t2, t4, 2
+sub t3, t3, t2
+li t4, 7
+sw t4, 0(t3)
+\end{lstlisting}
+Biến mảng chương trình chính cũng thuộc frame main; mảng ngoài phạm vi hiện tại cần lần static link trước. Backend không bổ sung kiểm tra chỉ số mảng ở runtime.
+
+\subsection{Vào/ra và khung chương trình}
+\par
+{\small\begin{tabularx}{\linewidth}{|p{30mm}|Y|}\hline
+\rowcolor{TableHead}\textbf{KPL}&\textbf{Mã RISC-V / quy ước RARS}\\\hline
+READI & li a7,5; ecall; kết quả trong a0\\\hline
+READC & li a7,12; ecall; mã ký tự trong a0\\\hline
+WRITEI(e) & Đưa e vào a0; li a7,1; ecall\\\hline
+WRITEC(e) & Đưa e vào a0; li a7,11; ecall\\\hline
+WRITELN & li a0,10; li a7,11; ecall\\\hline
+Kết thúc & li a7,10; ecall\\\hline
+\end{tabularx}}
+V1 chuyển dữ liệu giữa a0 và stack cache. V2 có thể nạp biến thẳng vào a0 khi xuất, hoặc ghi a0 thẳng vào biến khi nhập. Không thay đổi số lần và thứ tự ecall. Đây là dịch vụ của RARS, không phải syscall Linux.
+
+File đích có .data, .text và main. Phần đầu căn sp bằng \code{andi sp, sp, -16}, khởi tạo fp=0 và a1=0. Thân main sinh trước, thoát chương trình rồi mới đến các thủ tục/hàm, tránh chạy nhầm vào phần khai báo. J đầu routine của IR không được dịch máy móc nếu prologue đã dẫn trực tiếp vào thân.
+
+\subsection{Giới hạn của bản cài đặt}
+\begin{itemize}
+\item Backend sử dụng số nguyên RV32, chưa bổ sung kiểm tra biên mảng tại thời điểm chạy.
+\item V1 dùng bốn thanh ghi cache, không phải cấp phát thanh ghi toàn cục. Frame dành theo D của IR và chưa thu nhỏ sau các mẫu V2.
+\item V2 tối ưu cửa sổ cục bộ; memory/IO fusion chủ yếu p=0. Phạm vi ngoài, offset lớn và mẫu không khớp đi theo đường V1 khi thích hợp.
+\item Branch fusion chỉ áp dụng khi chặn trên bảo thủ bảo đảm tầm nhánh; chưa tối ưu liên khối hoặc phân tích alias tổng quát.
+\item Số nguyên đích theo RV32; chia 0 báo lỗi. Không dùng hành vi tràn signed của máy ảo C làm chuẩn cho các ca biên tương ứng.
+\end{itemize}
+\source{V1/V2: binary(), nativeAddress/Load/Store(), riscvWriteCode(); \path{kplc-v2/docs/THIET_KE_V2.md}.}
+\nextpage

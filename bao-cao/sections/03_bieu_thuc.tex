@@ -1,0 +1,35 @@
+\subsection{Biến toàn cục}
+Biến chương trình chính nằm trong frame main, không khai báo riêng trong .data. Với SwapDemo, x ở fp-16, y ở fp-20. Biến ngoài phạm vi hiện tại được tìm bằng static link: base(level) bắt đầu t0=fp, đọc -12(t0) mỗi cấp rồi truy cập offset trên frame tìm được. .data của V1/V2 chứa chuỗi báo lỗi, không chứa các biến này.
+
+\subsection{Biểu thức và quản lý toán hạng}
+\textbf{Phân tích trước.} capture() giữ metadata trước khi xóa Symbol Table. riscvWriteCode() gọi planRoutine() cho mọi routine rồi mới emitRoutine(). Kế hoạch gồm thân/kết thúc, depth và kind trước mỗi Opcode, điểm nhập nhánh và maxDepth. merge() từ chối các đường vào có stack không tương thích; đây là phân tích khi biên dịch, không chạy chương trình.
+
+\textbf{Stack caching.} regAt[i] ghi toán hạng i đang ở thanh ghi nào hoặc RAM. cachePush chọn t3--t6 còn trống; cachePop lấy đỉnh, reload nếu ở RAM. Hết cache thì tạo giá trị trong t0, cacheCommit ghi vào ô chuẩn $fp-4(F+i)$. Spill là ghi một giá trị mới khi hết thanh ghi; flush là ghi các giá trị đang cache về ô chuẩn, giữ depth. Frame dành D ô nên biểu thức không bị giới hạn ở bốn toán hạng.
+
+\textbf{V0→V1: đọc cùng biến x, Opcode LV 0,4.} V0 tính địa chỉ logic rồi push RAM; V1 dùng offset byte và giữ kết quả trong thanh ghi.
+\par\noindent
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\textbf{V0: 8 lệnh}
+\lstinputlisting{evidence/baseline/swap_v0.lv.s}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}
+\textbf{V1: 1 lệnh}
+\lstinputlisting{evidence/baseline/swap_v1.lv.s}
+Áp dụng khi p=0, còn cache và offset vừa signed 12 bit. Offset lớn cần li/add qua t2; phạm vi ngoài cần static link.
+\end{minipage}\par
+
+\textbf{V1→V2: x := 10 + 20.} IR LA;LC;LC;AD;ST không đổi. V2 gộp hằng và ghi trực tiếp vào x, giữ cùng tác động stack của phép gán.
+\par\noindent
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\textbf{V1: 5 lệnh}
+\lstinputlisting{evidence/snippets/constant/v1.s}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}
+\textbf{V2: 2 lệnh}
+\lstinputlisting{evidence/snippets/constant/v2.s}
+Kết quả 30 tính khi biên dịch; không đổi CodeBlock hay nhãn IR.
+\end{minipage}\par
+
+binary() lấy phải rồi trái, sinh phép toán và commit kết quả. Chia có nhánh báo lỗi nếu mẫu số bằng 0. Cộng địa chỉ mảng xử lý riêng theo WORD. V2 còn chọn addi thay li+add khi hằng vừa [-2048,2047], hoặc slli thay li+mul với lũy thừa hai dương. Không thay chia signed bằng dịch phải; chia 0 và INT\_MIN/-1 không gộp bằng phép chia C.
+\source{routine\_info.c, backend\_analysis.c, stack\_cache.c, riscv\_codegen.c; V2: peephole.c. Mã trích từ evidence/baseline/ và evidence/snippets/.}
+\nextpage

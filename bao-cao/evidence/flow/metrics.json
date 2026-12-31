@@ -1,0 +1,57 @@
+{
+  "name": "flow",
+  "source": "tests/cases/flow.kpl",
+  "category": "Control flow",
+  "vm_checked": true,
+  "ir_identical": true,
+  "fallback_identical": true,
+  "status": "PASS",
+  "variants": {
+    "v0": {
+      "text_bytes": 1204,
+      "machine_instructions": 301,
+      "assembly_instructions": 300,
+      "output": "25",
+      "stats": {}
+    },
+    "v1": {
+      "text_bytes": 384,
+      "machine_instructions": 96,
+      "assembly_instructions": 96,
+      "output": "25",
+      "stats": {}
+    },
+    "v2": {
+      "text_bytes": 352,
+      "machine_instructions": 88,
+      "assembly_instructions": 88,
+      "output": "25",
+      "stats": {
+        "groups": 8,
+        "opcodes": 17,
+        "folds": 0,
+        "immediate": 4,
+        "strength": 0,
+        "memory": 1,
+        "io": 3,
+        "branch": 0
+      }
+    },
+    "no_opt": {
+      "text_bytes": 384,
+      "machine_instructions": 96,
+      "assembly_instructions": 96,
+      "output": "25",
+      "stats": {
+        "groups": 0,
+        "opcodes": 0,
+        "folds": 0,
+        "immediate": 0,
+        "strength": 0,
+        "memory": 0,
+        "io": 0,
+        "branch": 0
+      }
+    }
+  }
+}

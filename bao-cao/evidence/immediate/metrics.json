@@ -1,0 +1,57 @@
+{
+  "name": "immediate",
+  "source": "tests/cases/immediate.kpl",
+  "category": "Immediate",
+  "vm_checked": true,
+  "ir_identical": true,
+  "fallback_identical": true,
+  "status": "PASS",
+  "variants": {
+    "v0": {
+      "text_bytes": 276,
+      "machine_instructions": 69,
+      "assembly_instructions": 68,
+      "output": "15",
+      "stats": {}
+    },
+    "v1": {
+      "text_bytes": 112,
+      "machine_instructions": 28,
+      "assembly_instructions": 28,
+      "output": "15",
+      "stats": {}
+    },
+    "v2": {
+      "text_bytes": 96,
+      "machine_instructions": 24,
+      "assembly_instructions": 24,
+      "output": "15",
+      "stats": {
+        "groups": 3,
+        "opcodes": 7,
+        "folds": 0,
+        "immediate": 1,
+        "strength": 0,
+        "memory": 1,
+        "io": 1,
+        "branch": 0
+      }
+    },
+    "no_opt": {
+      "text_bytes": 112,
+      "machine_instructions": 28,
+      "assembly_instructions": 28,
+      "output": "15",
+      "stats": {
+        "groups": 0,
+        "opcodes": 0,
+        "folds": 0,
+        "immediate": 0,
+        "strength": 0,
+        "memory": 0,
+        "io": 0,
+        "branch": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "selected_cases": [
+    "swap",
+    "fold_add",
+    "immediate",
+    "strength_pos",
+    "flow",
+    "original2",
+    "original8",
+    "static_link"
+  ],
+  "snippet_case": {
+    "constant": "fold_add",
+    "immediate": "immediate",
+    "strength": "strength_pos",
+    "swap_tmp": "swap",
+    "read": "swap",
+    "write": "swap"
+  },
+  "swap_statement_v0_counts": {
+    "swap_tmp": 23,
+    "read": 14,
+    "write": 12
+  },
+  "source_codeblock_sha256": "c01dd67eac1df47b29f4774f66b9f57d78145cd3a1751ec7907203b61733e708",
+  "compiler_files_unmodified": true
+}

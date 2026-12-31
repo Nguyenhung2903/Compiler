@@ -1,0 +1,24 @@
+.data
+kpl_div_message: .asciz "Loi: chia cho 0!\n"
+.text
+.globl main
+main:
+    andi sp, sp, -16
+    li fp, 0
+    li a1, 0
+    mv t0, fp
+    addi sp, sp, -48
+    addi fp, sp, 44
+    sw t0, -4(fp)
+    sw ra, -8(fp)
+    sw a1, -12(fp)
+    li t0, 30
+    sw t0, -16(fp)
+    lw a0, -16(fp)
+    li a7, 1
+    ecall
+    li a0, 10
+    li a7, 11
+    ecall
+    li a7, 10
+    ecall

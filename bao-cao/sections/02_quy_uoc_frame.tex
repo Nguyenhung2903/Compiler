@@ -1,0 +1,57 @@
+\section{Mô tả cách dịch}
+KPL được frontend phân tích từ vựng, cú pháp, ngữ nghĩa rồi tạo \code{CodeBlock}. Cả ba backend nhận IR ngăn xếp này. V0 dịch từng Opcode; V1 phân tích trước và quản lý stack cache; V2 thử nhóm mẫu trước khi dùng đường sinh mã V1. Quy ước chính dưới đây là của V1/V2, có đối chiếu V0 khi cần.
+
+\subsection{Quy ước thanh ghi}
+\par
+{\small\begin{tabularx}{\linewidth}{|p{29mm}|Y|Y|}\hline
+\rowcolor{TableHead}\textbf{Thanh ghi}&\textbf{V0}&\textbf{V1 và V2}\\\hline
+\code{sp} & Đỉnh stack mô phỏng & Biên vùng native frame; không push/pop RAM cho mọi Opcode\\\hline
+\code{s0}/\code{fp} & \code{s0} là mốc stack & \code{fp} (bí danh s0) trỏ ô logic 0 của frame hiện tại\\\hline
+\code{s1} & Chỉ số logic đầu frame & Không dùng làm base logic như V0\\\hline
+\code{ra} & Đường CALL/return theo backend & Địa chỉ về sau jal; cất trong frame\\\hline
+\code{t0--t2} & Tính toán và địa chỉ tạm & Scratch; t2 hỗ trợ offset lớn và địa chỉ mảng\\\hline
+\code{t3--t6} & Không làm stack cache & Bốn thanh ghi cache toán hạng, quản lý LIFO\\\hline
+\code{a0}, \code{a1} & Phục vụ syscall khi cần & a0: dữ liệu I/O, kết quả hàm hoặc con trỏ vùng đối số; a1: static link khi CALL\\\hline
+\code{a7} & Mã dịch vụ RARS & Mã dịch vụ RARS; không phải thanh ghi cache\\\hline
+\end{tabularx}}
+Các vai trò a0/a1 là quy ước gọi nội bộ của compiler, không phải truyền từng đối số qua a0--a7 như một ABI C đầy đủ. Không có thanh ghi phần cứng mới: bảng cache chỉ lưu tên thanh ghi và vị trí logic trong lúc biên dịch.
+
+\subsection{Khung ngăn xếp của thủ tục, hàm}
+Đặt $F=\code{frameWords}$, $D=\code{maxDepth}$. Kích thước cấp phát là
+\[
+S=\operatorname{align}_{16}(4(F+D))=(4(F+D)+15)\ \&\ (\mathord{\sim}15).
+\]
+\vspace{-5mm}
+\par
+{\small\begin{tabularx}{\linewidth}{|p{42mm}|Y|}\hline
+\rowcolor{TableHead}\textbf{Offset so với fp}&\textbf{Nội dung}\\\hline
+0 & Ô kết quả hàm dành sẵn (q=0)\\\hline
+$-4$, $-8$, $-12$ & fp cũ (dynamic link), ra, static link\\\hline
+$-4q$, $q\ge4$ & Tham số rồi biến cục bộ theo Symbol Table\\\hline
+$-4(F+i)$, $0\le i<D$ & Ô chuẩn của vị trí toán hạng i; dùng khi spill/flush\\\hline
+\end{tabularx}}
+\par\noindent
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\textbf{Prologue của Swap (S=48)}
+\begin{lstlisting}
+mv t0, fp
+addi sp, sp, -48
+addi fp, sp, 44
+sw t0, -4(fp)
+sw ra, -8(fp)
+sw a1, -12(fp)
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\textbf{Epilogue thủ tục}
+\begin{lstlisting}
+lw ra, -8(fp)
+addi sp, fp, 4
+lw fp, -4(fp)
+ret
+\end{lstlisting}
+Hàm nạp thêm \code{lw a0, 0(fp)} trước khi trả về.
+\end{minipage}\par
+fp mới bằng sp cũ trừ 4; vì vậy sp cũ được khôi phục bằng fp+4. Khuôn xử lý ổn định nhưng S và số lệnh chép tham số tùy routine. Căn 16 giữ quy ước stack đã chọn; không phải mọi lệnh lw đòi căn 16.
+\source{V1/V2: \path{riscv_codegen.c}, các hàm prologue(), epilogue(), base().}
+\nextpage

@@ -1,0 +1,2814 @@
+{
+  "passed": 49,
+  "boundary_passed": 2,
+  "boundaries": [
+    {
+      "condition": 0,
+      "expected": "50",
+      "proof": "unchanged=1 folds=0 immediate=1",
+      "status": "PASS"
+    },
+    {
+      "condition": 1,
+      "expected": "30",
+      "proof": "unchanged=1 folds=0 immediate=1",
+      "status": "PASS"
+    }
+  ],
+  "error": null,
+  "cases": [
+    {
+      "name": "swap",
+      "source": "examples/swap.kpl",
+      "category": "Swap",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 716,
+          "machine_instructions": 179,
+          "assembly_instructions": 177,
+          "output": "7\n3",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 272,
+          "machine_instructions": 68,
+          "assembly_instructions": 68,
+          "output": "7\n3",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 244,
+          "machine_instructions": 61,
+          "assembly_instructions": 61,
+          "output": "7\n3",
+          "stats": {
+            "groups": 5,
+            "opcodes": 14,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 3,
+            "io": 2,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 272,
+          "machine_instructions": 68,
+          "assembly_instructions": 68,
+          "output": "7\n3",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_add",
+      "source": "tests/cases/fold_add.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 200,
+          "machine_instructions": 50,
+          "assembly_instructions": 49,
+          "output": "30",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "30",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 19,
+          "output": "30",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "30",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_sub",
+      "source": "tests/cases/fold_sub.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 200,
+          "machine_instructions": 50,
+          "assembly_instructions": 49,
+          "output": "-13",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "-13",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 19,
+          "output": "-13",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "-13",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_mul",
+      "source": "tests/cases/fold_mul.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 200,
+          "machine_instructions": 50,
+          "assembly_instructions": 49,
+          "output": "42",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "42",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 19,
+          "output": "42",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 23,
+          "output": "42",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_div",
+      "source": "tests/cases/fold_div.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 208,
+          "machine_instructions": 52,
+          "assembly_instructions": 51,
+          "output": "5",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 120,
+          "machine_instructions": 30,
+          "assembly_instructions": 29,
+          "output": "5",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 24,
+          "output": "5",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 120,
+          "machine_instructions": 30,
+          "assembly_instructions": 29,
+          "output": "5",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_neg",
+      "source": "tests/cases/fold_neg.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 180,
+          "machine_instructions": 45,
+          "assembly_instructions": 44,
+          "output": "-10",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 88,
+          "machine_instructions": 22,
+          "assembly_instructions": 22,
+          "output": "-10",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 19,
+          "output": "-10",
+          "stats": {
+            "groups": 2,
+            "opcodes": 6,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 88,
+          "machine_instructions": 22,
+          "assembly_instructions": 22,
+          "output": "-10",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "nested_fold",
+      "source": "tests/cases/nested_fold.kpl",
+      "category": "Nested folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 232,
+          "machine_instructions": 58,
+          "assembly_instructions": 57,
+          "output": "70",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "70",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 88,
+          "machine_instructions": 22,
+          "assembly_instructions": 22,
+          "output": "70",
+          "stats": {
+            "groups": 2,
+            "opcodes": 5,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "70",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "fold_generic",
+      "source": "tests/cases/fold_generic.kpl",
+      "category": "Constant folding",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 128,
+          "machine_instructions": 32,
+          "assembly_instructions": 31,
+          "output": "30",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 80,
+          "machine_instructions": 20,
+          "assembly_instructions": 20,
+          "output": "30",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 72,
+          "machine_instructions": 18,
+          "assembly_instructions": 18,
+          "output": "30",
+          "stats": {
+            "groups": 1,
+            "opcodes": 3,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 80,
+          "machine_instructions": 20,
+          "assembly_instructions": 20,
+          "output": "30",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "immediate",
+      "source": "tests/cases/immediate.kpl",
+      "category": "Immediate",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 276,
+          "machine_instructions": 69,
+          "assembly_instructions": 68,
+          "output": "15",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "15",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "15",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "15",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "subtract",
+      "source": "tests/cases/subtract.kpl",
+      "category": "Immediate",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 276,
+          "machine_instructions": 69,
+          "assembly_instructions": 68,
+          "output": "-5",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "-5",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "-5",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "-5",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "strength_pos",
+      "source": "tests/cases/strength_pos.kpl",
+      "category": "Strength",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 276,
+          "machine_instructions": 69,
+          "assembly_instructions": 68,
+          "output": "28",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "28",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "28",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 1,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "28",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "strength_neg",
+      "source": "tests/cases/strength_neg.kpl",
+      "category": "Strength",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 276,
+          "machine_instructions": 69,
+          "assembly_instructions": 68,
+          "output": "-112",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "-112",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "-112",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 1,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "-112",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "copy_value",
+      "source": "tests/cases/copy_value.kpl",
+      "category": "Memory",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 244,
+          "machine_instructions": 61,
+          "assembly_instructions": 60,
+          "output": "42",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 26,
+          "output": "42",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 88,
+          "machine_instructions": 22,
+          "assembly_instructions": 22,
+          "output": "42",
+          "stats": {
+            "groups": 3,
+            "opcodes": 8,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 2,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 26,
+          "output": "42",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "write_const",
+      "source": "tests/cases/write_const.kpl",
+      "category": "IO",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 23,
+          "output": "123456789",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 18,
+          "output": "123456789",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 72,
+          "machine_instructions": 18,
+          "assembly_instructions": 17,
+          "output": "123456789",
+          "stats": {
+            "groups": 1,
+            "opcodes": 2,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 18,
+          "output": "123456789",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "char_io",
+      "source": "tests/cases/char_io.kpl",
+      "category": "IO",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 244,
+          "machine_instructions": 61,
+          "assembly_instructions": 60,
+          "output": "Q",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 26,
+          "output": "Q",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 88,
+          "machine_instructions": 22,
+          "assembly_instructions": 22,
+          "output": "Q",
+          "stats": {
+            "groups": 3,
+            "opcodes": 8,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 2,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 26,
+          "output": "Q",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "imm_min",
+      "source": "tests/cases/imm_min.kpl",
+      "category": "Immediate boundary",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 280,
+          "machine_instructions": 70,
+          "assembly_instructions": 68,
+          "output": "-2043",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "-2043",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "-2043",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "-2043",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "imm_max",
+      "source": "tests/cases/imm_max.kpl",
+      "category": "Immediate boundary",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 276,
+          "machine_instructions": 69,
+          "assembly_instructions": 68,
+          "output": "2052",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "2052",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "2052",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 112,
+          "machine_instructions": 28,
+          "assembly_instructions": 28,
+          "output": "2052",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "imm_out",
+      "source": "tests/cases/imm_out.kpl",
+      "category": "Immediate boundary",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 280,
+          "machine_instructions": 70,
+          "assembly_instructions": 68,
+          "output": "2053",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "2053",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 25,
+          "output": "2053",
+          "stats": {
+            "groups": 2,
+            "opcodes": 5,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "2053",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "large_const",
+      "source": "tests/cases/large_const.kpl",
+      "category": "Immediate boundary",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 280,
+          "machine_instructions": 70,
+          "assembly_instructions": 68,
+          "output": "1000000005",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "1000000005",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 25,
+          "output": "1000000005",
+          "stats": {
+            "groups": 2,
+            "opcodes": 5,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 116,
+          "machine_instructions": 29,
+          "assembly_instructions": 28,
+          "output": "1000000005",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "input_order",
+      "source": "tests/cases/input_order.kpl",
+      "category": "Side effects",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 368,
+          "machine_instructions": 92,
+          "assembly_instructions": 91,
+          "output": "7\n3",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 200,
+          "machine_instructions": 50,
+          "assembly_instructions": 49,
+          "output": "7\n3",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 192,
+          "machine_instructions": 48,
+          "assembly_instructions": 47,
+          "output": "7\n3",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 2,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 200,
+          "machine_instructions": 50,
+          "assembly_instructions": 49,
+          "output": "7\n3",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "spill",
+      "source": "tests/cases/spill.kpl",
+      "category": "Spill",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 352,
+          "machine_instructions": 88,
+          "assembly_instructions": 87,
+          "output": "21",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 212,
+          "machine_instructions": 53,
+          "assembly_instructions": 53,
+          "output": "21",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 208,
+          "machine_instructions": 52,
+          "assembly_instructions": 52,
+          "output": "21",
+          "stats": {
+            "groups": 1,
+            "opcodes": 2,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 212,
+          "machine_instructions": 53,
+          "assembly_instructions": 53,
+          "output": "21",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "spill_immed",
+      "source": "tests/cases/spill_immed.kpl",
+      "category": "Spill/reload",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 384,
+          "machine_instructions": 96,
+          "assembly_instructions": 95,
+          "output": "31",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 236,
+          "machine_instructions": 59,
+          "assembly_instructions": 59,
+          "output": "31",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 220,
+          "machine_instructions": 55,
+          "assembly_instructions": 55,
+          "output": "31",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 236,
+          "machine_instructions": 59,
+          "assembly_instructions": 59,
+          "output": "31",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "spill_mul",
+      "source": "tests/cases/spill_mul.kpl",
+      "category": "Spill/reload",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 384,
+          "machine_instructions": 96,
+          "assembly_instructions": 95,
+          "output": "39",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 236,
+          "machine_instructions": 59,
+          "assembly_instructions": 59,
+          "output": "39",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 220,
+          "machine_instructions": 55,
+          "assembly_instructions": 55,
+          "output": "39",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 1,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 236,
+          "machine_instructions": 59,
+          "assembly_instructions": 59,
+          "output": "39",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "div_zero",
+      "source": "tests/cases/div_zero.kpl",
+      "category": "Runtime error",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 196,
+          "machine_instructions": 49,
+          "assembly_instructions": 48,
+          "output": "DIV_ZERO",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 108,
+          "machine_instructions": 27,
+          "assembly_instructions": 26,
+          "output": "DIV_ZERO",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 104,
+          "machine_instructions": 26,
+          "assembly_instructions": 25,
+          "output": "DIV_ZERO",
+          "stats": {
+            "groups": 1,
+            "opcodes": 2,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 108,
+          "machine_instructions": 27,
+          "assembly_instructions": 26,
+          "output": "DIV_ZERO",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "overflow_add",
+      "source": "tests/cases/overflow_add.kpl",
+      "category": "RV32 wrap",
+      "vm_checked": false,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 204,
+          "machine_instructions": 51,
+          "assembly_instructions": 49,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 23,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 80,
+          "machine_instructions": 20,
+          "assembly_instructions": 19,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 23,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "overflow_mul",
+      "source": "tests/cases/overflow_mul.kpl",
+      "category": "RV32 wrap",
+      "vm_checked": false,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 204,
+          "machine_instructions": 51,
+          "assembly_instructions": 49,
+          "output": "0",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 23,
+          "output": "0",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 76,
+          "machine_instructions": 19,
+          "assembly_instructions": 19,
+          "output": "0",
+          "stats": {
+            "groups": 2,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 23,
+          "output": "0",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "div_min",
+      "source": "tests/cases/div_min.kpl",
+      "category": "RV32 division",
+      "vm_checked": false,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 308,
+          "machine_instructions": 77,
+          "assembly_instructions": 75,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 148,
+          "machine_instructions": 37,
+          "assembly_instructions": 35,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 124,
+          "machine_instructions": 31,
+          "assembly_instructions": 29,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 4,
+            "opcodes": 10,
+            "folds": 2,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 148,
+          "machine_instructions": 37,
+          "assembly_instructions": 35,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "neg_min",
+      "source": "tests/cases/neg_min.kpl",
+      "category": "RV32 wrap",
+      "vm_checked": false,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 248,
+          "machine_instructions": 62,
+          "assembly_instructions": 60,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 108,
+          "machine_instructions": 27,
+          "assembly_instructions": 26,
+          "output": "-2147483648",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 92,
+          "machine_instructions": 23,
+          "assembly_instructions": 22,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 1,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 108,
+          "machine_instructions": 27,
+          "assembly_instructions": 26,
+          "output": "-2147483648",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "flow",
+      "source": "tests/cases/flow.kpl",
+      "category": "Control flow",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 1204,
+          "machine_instructions": 301,
+          "assembly_instructions": 300,
+          "output": "25",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 384,
+          "machine_instructions": 96,
+          "assembly_instructions": 96,
+          "output": "25",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 352,
+          "machine_instructions": 88,
+          "assembly_instructions": 88,
+          "output": "25",
+          "stats": {
+            "groups": 8,
+            "opcodes": 17,
+            "folds": 0,
+            "immediate": 4,
+            "strength": 0,
+            "memory": 1,
+            "io": 3,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 384,
+          "machine_instructions": 96,
+          "assembly_instructions": 96,
+          "output": "25",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_small",
+      "source": "tests/cases/branch_small.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "1",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "1",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "1",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "1",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_gt",
+      "source": "tests/cases/branch_gt.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "1",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "1",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "1",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "1",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_le",
+      "source": "tests/cases/branch_le.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "1",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "1",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "1",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "1",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_ge",
+      "source": "tests/cases/branch_ge.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_eq",
+      "source": "tests/cases/branch_eq.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "1",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "1",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "1",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "1",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "branch_ne",
+      "source": "tests/cases/branch_ne.kpl",
+      "category": "Branch fusion",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 160,
+          "machine_instructions": 40,
+          "assembly_instructions": 39,
+          "output": "",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 84,
+          "machine_instructions": 21,
+          "assembly_instructions": 21,
+          "output": "",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 1
+          }
+        },
+        "no_opt": {
+          "text_bytes": 100,
+          "machine_instructions": 25,
+          "assembly_instructions": 25,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "arrays",
+      "source": "tests/cases/arrays.kpl",
+      "category": "Arrays/address",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 992,
+          "machine_instructions": 248,
+          "assembly_instructions": 247,
+          "output": "19",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 316,
+          "machine_instructions": 79,
+          "assembly_instructions": 79,
+          "output": "19",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 248,
+          "machine_instructions": 62,
+          "assembly_instructions": 62,
+          "output": "19",
+          "stats": {
+            "groups": 9,
+            "opcodes": 25,
+            "folds": 6,
+            "immediate": 1,
+            "strength": 1,
+            "memory": 1,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 316,
+          "machine_instructions": 79,
+          "assembly_instructions": 79,
+          "output": "19",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "large_frame",
+      "source": "tests/cases/large_frame.kpl",
+      "category": "Large offsets",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 376,
+          "machine_instructions": 94,
+          "assembly_instructions": 93,
+          "output": "42",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 184,
+          "machine_instructions": 46,
+          "assembly_instructions": 42,
+          "output": "42",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 164,
+          "machine_instructions": 41,
+          "assembly_instructions": 37,
+          "output": "42",
+          "stats": {
+            "groups": 3,
+            "opcodes": 8,
+            "folds": 2,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 184,
+          "machine_instructions": 46,
+          "assembly_instructions": 42,
+          "output": "42",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "live_call",
+      "source": "tests/cases/live_call.kpl",
+      "category": "Call/side effects",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 548,
+          "machine_instructions": 137,
+          "assembly_instructions": 135,
+          "output": "7\n99",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 240,
+          "machine_instructions": 60,
+          "assembly_instructions": 60,
+          "output": "7\n99",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 224,
+          "machine_instructions": 56,
+          "assembly_instructions": 56,
+          "output": "7\n99",
+          "stats": {
+            "groups": 4,
+            "opcodes": 10,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 2,
+            "io": 2,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 240,
+          "machine_instructions": 60,
+          "assembly_instructions": 60,
+          "output": "7\n99",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "nested_calls",
+      "source": "tests/cases/nested_calls.kpl",
+      "category": "Nested calls",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 548,
+          "machine_instructions": 137,
+          "assembly_instructions": 133,
+          "output": "8",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 252,
+          "machine_instructions": 63,
+          "assembly_instructions": 63,
+          "output": "8",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 244,
+          "machine_instructions": 61,
+          "assembly_instructions": 61,
+          "output": "8",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 252,
+          "machine_instructions": 63,
+          "assembly_instructions": 63,
+          "output": "8",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "static_link",
+      "source": "tests/cases/static_link.kpl",
+      "category": "Static link/VAR",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 764,
+          "machine_instructions": 191,
+          "assembly_instructions": 188,
+          "output": "13",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 300,
+          "machine_instructions": 75,
+          "assembly_instructions": 75,
+          "output": "13",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 288,
+          "machine_instructions": 72,
+          "assembly_instructions": 72,
+          "output": "13",
+          "stats": {
+            "groups": 3,
+            "opcodes": 8,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 2,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 300,
+          "machine_instructions": 75,
+          "assembly_instructions": 75,
+          "output": "13",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "var_alias",
+      "source": "tests/cases/var_alias.kpl",
+      "category": "Aliasing",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 516,
+          "machine_instructions": 129,
+          "assembly_instructions": 127,
+          "output": "3",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 208,
+          "machine_instructions": 52,
+          "assembly_instructions": 52,
+          "output": "3",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 196,
+          "machine_instructions": 49,
+          "assembly_instructions": 49,
+          "output": "3",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 1,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 208,
+          "machine_instructions": 52,
+          "assembly_instructions": 52,
+          "output": "3",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original1",
+      "source": "../kplc-complete/tests/example1.kpl",
+      "category": "Original KPL",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 56,
+          "machine_instructions": 14,
+          "assembly_instructions": 13,
+          "output": "",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 44,
+          "machine_instructions": 11,
+          "assembly_instructions": 11,
+          "output": "",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 44,
+          "machine_instructions": 11,
+          "assembly_instructions": 11,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 44,
+          "machine_instructions": 11,
+          "assembly_instructions": 11,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original2",
+      "source": "../kplc-complete/tests/example2.kpl",
+      "category": "Original KPL",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 908,
+          "machine_instructions": 227,
+          "assembly_instructions": 224,
+          "output": "1\n2\n6\n24\n120\n720\n5040",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 368,
+          "machine_instructions": 92,
+          "assembly_instructions": 92,
+          "output": "1\n2\n6\n24\n120\n720\n5040",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 356,
+          "machine_instructions": 89,
+          "assembly_instructions": 89,
+          "output": "1\n2\n6\n24\n120\n720\n5040",
+          "stats": {
+            "groups": 3,
+            "opcodes": 7,
+            "folds": 0,
+            "immediate": 2,
+            "strength": 0,
+            "memory": 1,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 368,
+          "machine_instructions": 92,
+          "assembly_instructions": 92,
+          "output": "1\n2\n6\n24\n120\n720\n5040",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original5",
+      "source": "../kplc-complete/tests/example5.kpl",
+      "category": "Original KPL",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 23,
+          "output": "",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 96,
+          "machine_instructions": 24,
+          "assembly_instructions": 24,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original6",
+      "source": "../kplc-complete/tests/example6.kpl",
+      "category": "Original KPL",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 472,
+          "machine_instructions": 118,
+          "assembly_instructions": 115,
+          "output": "",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 256,
+          "machine_instructions": 64,
+          "assembly_instructions": 64,
+          "output": "",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 248,
+          "machine_instructions": 62,
+          "assembly_instructions": 62,
+          "output": "",
+          "stats": {
+            "groups": 2,
+            "opcodes": 6,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 2,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 256,
+          "machine_instructions": 64,
+          "assembly_instructions": 64,
+          "output": "",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original7",
+      "source": "../kplc-complete/tests/example7.kpl",
+      "category": "Original KPL",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 416,
+          "machine_instructions": 104,
+          "assembly_instructions": 103,
+          "output": "1\n2\n3\n4\n5\n6\n7",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 180,
+          "machine_instructions": 45,
+          "assembly_instructions": 45,
+          "output": "1\n2\n3\n4\n5\n6\n7",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 172,
+          "machine_instructions": 43,
+          "assembly_instructions": 43,
+          "output": "1\n2\n3\n4\n5\n6\n7",
+          "stats": {
+            "groups": 2,
+            "opcodes": 4,
+            "folds": 0,
+            "immediate": 1,
+            "strength": 0,
+            "memory": 0,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 180,
+          "machine_instructions": 45,
+          "assembly_instructions": 45,
+          "output": "1\n2\n3\n4\n5\n6\n7",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original8",
+      "source": "../kplc-complete/tests/example8.kpl",
+      "category": "Original arrays",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 3124,
+          "machine_instructions": 781,
+          "assembly_instructions": 780,
+          "output": "36",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 1696,
+          "machine_instructions": 424,
+          "assembly_instructions": 364,
+          "output": "36",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 1620,
+          "machine_instructions": 405,
+          "assembly_instructions": 345,
+          "output": "36",
+          "stats": {
+            "groups": 17,
+            "opcodes": 38,
+            "folds": 0,
+            "immediate": 12,
+            "strength": 0,
+            "memory": 4,
+            "io": 1,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 1696,
+          "machine_instructions": 424,
+          "assembly_instructions": 364,
+          "output": "36",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original9",
+      "source": "../kplc-complete/tests/example9.kpl",
+      "category": "Original static link",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 2200,
+          "machine_instructions": 550,
+          "assembly_instructions": 546,
+          "output": "20\n20",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 760,
+          "machine_instructions": 190,
+          "assembly_instructions": 190,
+          "output": "20\n20",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 732,
+          "machine_instructions": 183,
+          "assembly_instructions": 183,
+          "output": "20\n20",
+          "stats": {
+            "groups": 5,
+            "opcodes": 13,
+            "folds": 0,
+            "immediate": 2,
+            "strength": 0,
+            "memory": 3,
+            "io": 0,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 760,
+          "machine_instructions": 190,
+          "assembly_instructions": 190,
+          "output": "20\n20",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "original3",
+      "source": "../kplc-complete/tests/example3.kpl",
+      "category": "Original Hanoi/READC",
+      "vm_checked": true,
+      "ir_identical": true,
+      "fallback_identical": true,
+      "status": "PASS",
+      "variants": {
+        "v0": {
+          "text_bytes": 2496,
+          "machine_instructions": 624,
+          "assembly_instructions": 620,
+          "output": "a    b    c    d\n1113\n2212\n3132\n\n1112\n2213\n3123\n4312\n5131\n6232\n7112\n\n1113\n2212\n3132\n4313\n5121\n6223\n7113\n8412\n9132\n10231\n11121\n12332\n13113\n14212\n15132",
+          "stats": {}
+        },
+        "v1": {
+          "text_bytes": 852,
+          "machine_instructions": 213,
+          "assembly_instructions": 213,
+          "output": "a    b    c    d\n1113\n2212\n3132\n\n1112\n2213\n3123\n4312\n5131\n6232\n7112\n\n1113\n2212\n3132\n4313\n5121\n6223\n7113\n8412\n9132\n10231\n11121\n12332\n13113\n14212\n15132",
+          "stats": {}
+        },
+        "v2": {
+          "text_bytes": 788,
+          "machine_instructions": 197,
+          "assembly_instructions": 197,
+          "output": "a    b    c    d\n1113\n2212\n3132\n\n1112\n2213\n3123\n4312\n5131\n6232\n7112\n\n1113\n2212\n3132\n4313\n5121\n6223\n7113\n8412\n9132\n10231\n11121\n12332\n13113\n14212\n15132",
+          "stats": {
+            "groups": 15,
+            "opcodes": 34,
+            "folds": 0,
+            "immediate": 6,
+            "strength": 0,
+            "memory": 4,
+            "io": 5,
+            "branch": 0
+          }
+        },
+        "no_opt": {
+          "text_bytes": 852,
+          "machine_instructions": 213,
+          "assembly_instructions": 213,
+          "output": "a    b    c    d\n1113\n2212\n3132\n\n1112\n2213\n3123\n4312\n5131\n6232\n7112\n\n1113\n2212\n3132\n4313\n5121\n6223\n7113\n8412\n9132\n10231\n11121\n12332\n13113\n14212\n15132",
+          "stats": {
+            "groups": 0,
+            "opcodes": 0,
+            "folds": 0,
+            "immediate": 0,
+            "strength": 0,
+            "memory": 0,
+            "io": 0,
+            "branch": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+\section{Ví dụ swap.kpl}
+\subsection{Chương trình nguồn}
+Chương trình SwapDemo sử dụng hai tham biến để hoán đổi giá trị x và y. Tệp nguồn đi kèm tại \path{evidence/swap/source.kpl}.
+\lstinputlisting[basicstyle=\ttfamily\fontsize{8.4}{9.5}\selectfont]{evidence/swap/source.kpl}
+\subsection{Mã RISC-V sinh ra}
+Dưới đây là phần thân Swap của \textbf{V2 cuối cùng}, trích nguyên văn. Bản đầy đủ gồm main, prologue và nhận tham số được nộp kèm tại \path{evidence/swap/v2.s}, không chỉnh tay.
+\lstinputlisting[firstline=55,lastline=68]{evidence/swap/v2.s}
+\textbf{Luồng thực hiện.} Main đọc x,y rồi truyền địa chỉ hai biến. Swap lưu giá trị x vào tmp, ghi y vào x, rồi ghi tmp vào y. Mã trả về main và in x,y sau hoán đổi. Các ô a,b giữ con trỏ, nên hai lần lw liên tiếp trong bước đầu là có chủ ý.
+\nextpage

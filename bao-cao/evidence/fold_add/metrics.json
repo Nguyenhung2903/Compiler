@@ -1,0 +1,57 @@
+{
+  "name": "fold_add",
+  "source": "tests/cases/fold_add.kpl",
+  "category": "Constant folding",
+  "vm_checked": true,
+  "ir_identical": true,
+  "fallback_identical": true,
+  "status": "PASS",
+  "variants": {
+    "v0": {
+      "text_bytes": 200,
+      "machine_instructions": 50,
+      "assembly_instructions": 49,
+      "output": "30",
+      "stats": {}
+    },
+    "v1": {
+      "text_bytes": 92,
+      "machine_instructions": 23,
+      "assembly_instructions": 23,
+      "output": "30",
+      "stats": {}
+    },
+    "v2": {
+      "text_bytes": 76,
+      "machine_instructions": 19,
+      "assembly_instructions": 19,
+      "output": "30",
+      "stats": {
+        "groups": 2,
+        "opcodes": 7,
+        "folds": 1,
+        "immediate": 0,
+        "strength": 0,
+        "memory": 1,
+        "io": 1,
+        "branch": 0
+      }
+    },
+    "no_opt": {
+      "text_bytes": 92,
+      "machine_instructions": 23,
+      "assembly_instructions": 23,
+      "output": "30",
+      "stats": {
+        "groups": 0,
+        "opcodes": 0,
+        "folds": 0,
+        "immediate": 0,
+        "strength": 0,
+        "memory": 0,
+        "io": 0,
+        "branch": 0
+      }
+    }
+  }
+}

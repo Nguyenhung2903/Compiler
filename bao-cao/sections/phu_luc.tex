@@ -1,0 +1,80 @@
+\section*{Phụ lục B. Minh chứng sử dụng AI}
+P3 dẫn đến hội thoại V2 do sinh viên cung cấp. Các yêu cầu còn lại được biên tập lại từ nội dung trao đổi để trình bày rõ mục tiêu và phạm vi hỗ trợ, không phải bản trích nguyên văn. Mã P tương ứng với bảng phân công ở mục 1.
+
+\par
+{\small\begin{tabularx}{\linewidth}{|p{8mm}|Y|Y|}\hline
+\rowcolor{TableHead}\textbf{Mã}&\textbf{Nội dung yêu cầu đã biên tập / liên kết}&\textbf{Nội dung đối chiếu}\\\hline
+P1 & Phân tích và triển khai backend V0 theo hướng ánh xạ từng Opcode trong CodeBlock của KPL sang nhóm lệnh RISC-V tương ứng; giữ nguyên frontend và kiểm tra bằng chương trình Swap. & Ánh xạ V0; saveRiscVCode()\\\hline
+P2 & Triển khai V1 theo hướng giữ nguyên CodeBlock, kết hợp Stack Caching và Native Stack Frame để giảm truy cập bộ nhớ và tính địa chỉ khi chạy. & Phân tích stack/nhánh; planRoutine(), stack\_cache.c\\\hline
+P3 & \href{https://chatgpt.com/s/t_6b35e78db8d481918acf5ce9a429ace0}{Hội thoại V2: Peephole Optimization và Instruction Selection} & Lựa chọn hướng V2 và hỗ trợ triển khai; tryOptimize()\\\hline
+P4 & Giải thích và bổ sung chú thích cho cơ chế quản lý toán hạng trong stack\_cache.c và hàm binary(), làm rõ cấp phát thanh ghi, spill, flush và sinh mã phép toán. & Quản lý cache và sinh mã biểu thức\\\hline
+P5 & Giải thích cách backend chuyển Opcode J/FJ thành lệnh nhảy RISC-V cho IF, WHILE và FOR; làm rõ cách sinh nhãn và đồng bộ cache tại các nhánh. & emitRoutine(); các case OP\_J, OP\_FJ\\\hline
+P6 & Giải thích các hàm base() và prologue(), tập trung vào bố trí frame, static link, vùng đối số và cách truyền tham biến trong lời gọi Swap. & Frame và quy ước gọi thủ tục\\\hline
+P7 & Hướng dẫn biên dịch, chạy Swap trên RARS và dump mã trung gian, hợp ngữ để đối chiếu V0 với V1; kiểm tra kết quả hoán đổi hai giá trị đầu vào. & Lệnh chạy và kết quả Swap\\\hline
+P8 & Loại bỏ các chỉnh sửa phục vụ hai bài tập cuối kỳ khỏi baseline; khôi phục phạm vi compiler ban đầu và chỉ giữ phần sinh mã RISC-V cần thiết cho V0. & Baseline V0 và phạm vi mã nguồn\\\hline
+\end{tabularx}}
+
+\textbf{Liên kết P3:} \url{https://chatgpt.com/s/t_6b35e78db8d481918acf5ce9a429ace0}.
+
+\textbf{Tệp nộp kèm.} Mã nguồn V0/V1/V2, slides PDF; báo cáo và nguồn LaTeX; source KPL, hợp ngữ nguyên văn, Binary .text và input/output trong evidence/. Mã Swap đầy đủ: evidence/swap/v2.s.
+
+\nextpage
+\section*{Phụ lục C. Hướng dẫn biên dịch và chạy}
+Cần C compiler, make và Java chạy được RARS 1.6. Các lệnh bắt đầu tại thư mục chứa kplc-complete, kplc-v1 và kplc-v2. Đặt rars1\_6.jar trong kplc-complete.
+
+\textbf{C.1. Biên dịch compiler, sinh hợp ngữ và chạy Swap}
+\begin{lstlisting}
+# V0
+cd kplc-complete
+make
+./kplc swap.kpl swap_v0.s -dump
+java -jar rars1_6.jar swap_v0.s
+cd ..
+
+# V1
+cd kplc-v1
+make
+./kplc examples/swap.kpl swap_v1.s -dump
+java -jar ../kplc-complete/rars1_6.jar swap_v1.s
+cd ..
+
+# V2
+cd kplc-v2
+make
+./kplc examples/swap.kpl swap_v2.s -dump -stats
+java -jar ../kplc-complete/rars1_6.jar swap_v2.s
+\end{lstlisting}
+Nhập 3, Enter, 7, Enter; kết quả phải là 7 rồi 3. Thay tên nguồn và file đích để chạy các chương trình KPL khác. Không sửa tay hợp ngữ trước khi đưa vào RARS.
+
+\textbf{C.2. Xem IR, hợp ngữ và đối chiếu V2 với V1}
+\begin{lstlisting}
+# Trong kplc-v2
+cat swap_v2.s
+./kplc examples/swap.kpl swap_no_opt.s -no-opt
+\end{lstlisting}
+-dump in CodeBlock; cat in hợp ngữ. V1/V2 hỗ trợ thêm -dump-asm. V2 có -stats để in thống kê tối ưu và -no-opt để dùng đường sinh mã V1; không dùng các tùy chọn này cho V0 nếu bản đó không hỗ trợ.
+
+\textbf{C.3. Đo kích thước mã máy sau khai triển}
+\begin{lstlisting}
+# Trong kplc-v2; tuong tu voi V0/V1
+java -jar ../kplc-complete/rars1_6.jar nc ae1 a \
+  dump .text Binary swap_v2.bin swap_v2.s
+wc -c < swap_v2.bin
+\end{lstlisting}
+Tùy chọn a chỉ assemble, không chạy chương trình hoặc chờ input. Kích thước Binary là số byte vùng .text sau khai triển pseudo-instruction; chia 4 được số lệnh máy RV32IM. V0 dùng jar trong thư mục hiện tại; V1/V2 dùng đường dẫn như trên. Kết quả Swap: 716/272/244 byte ở V0/V1/V2.
+
+\textbf{C.4. Biên dịch báo cáo LaTeX}
+\begin{lstlisting}
+cd bao-cao
+make
+\end{lstlisting}
+Makefile chạy XeLaTeX hai lượt và tạo Bao\_cao\_RISCV\_KPL\_Nguyen\_Xuan\_Hung\_20235742.pdf; không chạy compiler KPL hay bộ kiểm thử.
+\nextpage
+
+\section*{Phụ lục D. Mã RISC-V đầy đủ của Swap (V2)}
+Mã dưới đây được đọc nguyên văn từ \path{evidence/swap/v2.s}, không sửa tay. Số dòng chỉ phục vụ tra cứu trong báo cáo. Phần main ở trang này; thủ tục Swap tiếp tục ở trang sau.
+\lstinputlisting[numbers=left,numberstyle=\tiny\color{gray},numbersep=6pt,firstline=1,lastline=43,basicstyle=\ttfamily\fontsize{8.5}{10.5}\selectfont]{evidence/swap/v2.s}
+\nextpage
+\section*{Phụ lục D. Mã RISC-V đầy đủ (tiếp)}
+\lstinputlisting[numbers=left,firstnumber=44,numberstyle=\tiny\color{gray},numbersep=6pt,firstline=44,basicstyle=\ttfamily\fontsize{8.5}{10.5}\selectfont]{evidence/swap/v2.s}
+Đây là toàn bộ phần còn lại của tệp. Các đối số VAR được chép vào frame dưới dạng địa chỉ; hai lệnh lw liên tiếp lấy địa chỉ rồi đọc giá trị. Epilogue khôi phục ra, sp và fp trước khi quay về main.

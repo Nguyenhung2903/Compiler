@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+# C build
+*.o
+*.d
+kplc
+kplrun
+*.exe
+# LaTeX build
+.build/
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vrb
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Temporary archives and local RARS installation
+*.zip
+*.jar
+# Generated compiler outputs; preserve recorded evidence and LaTeX snippets
+*.s
+*.bin
+!/bao-cao/evidence/**/*.s
+!/bao-cao/evidence/**/*.bin
+!/kplc-v1/slides/examples/**/*.s
+!/kplc-v1/slides/examples/**/*.bin
+/kplc-v2/tests/results/

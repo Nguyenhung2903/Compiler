@@ -1,0 +1,52 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}{\setmonofont{lmmono10-regular.otf}}
+\usepackage[top=19mm,bottom=20mm,left=22mm,right=22mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,multicol,enumitem,listings,xcolor,graphicx,fancyhdr,titlesec,caption,pgfplots}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!45!black,pdftitle={Báo cáo: Sinh mã RISC-V cho ngôn ngữ KPL},pdfauthor={Nguyễn Xuân Hưng - 20235742}}
+\definecolor{Heading}{HTML}{213F67}
+\definecolor{TableHead}{HTML}{DAE4F2}
+\definecolor{CodeBg}{HTML}{F5F6F8}
+\usepackage{colortbl}
+\titleformat{\section}{\large\bfseries\color{Heading}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Heading}}{\thesubsection.}{.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{6pt}
+\titlespacing*{\subsection}{0pt}{7pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\baselinestretch}{1.06}
+\setlist[itemize]{nosep,leftmargin=15pt,topsep=3pt}
+\setlist[enumerate]{nosep,leftmargin=17pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\setlength{\arrayrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pathcode}[1]{{\small\path{#1}}}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textit{Nguồn: #1}\par}}
+\newcommand{\nextpage}{\clearpage}
+\lstset{basicstyle=\ttfamily\fontsize{8.2}{9.7}\selectfont,backgroundcolor=\color{CodeBg},frame=single,rulecolor=\color{black!18},columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,aboveskip=4pt,belowskip=4pt,xleftmargin=2pt,xrightmargin=2pt,tabsize=2}
+\captionsetup{font=small,labelfont=bf,skip=4pt,hypcap=false}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Chương trình dịch -- Sinh mã RISC-V cho KPL}
+\fancyhead[R]{\footnotesize Nguyễn Xuân Hưng -- 20235742}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.3pt}
+\pgfplotsset{compat=1.18}
+\input{evidence/size_rows.tex}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\input{sections/01_thong_tin_ai}
+\input{sections/02_quy_uoc_frame}
+\input{sections/03_bieu_thuc}
+\input{sections/04_dieu_khien_goi}
+\input{sections/05_mang_io}
+\input{sections/06_swap_nguon}
+\input{sections/07_swap_doi_chieu}
+\input{sections/08_so_sanh}
+\input{sections/phu_luc}
+\end{document}

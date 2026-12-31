@@ -1,0 +1,12 @@
+{
+  "file": "/Users/haruoki/学習/大学/CTD/Tuần 6/kplc-v2/riscv_codegen.c",
+  "lines_1_based": [
+    119,
+    120,
+    125,
+    126,
+    127
+  ],
+  "omitted": "khối kiểm tra độ sâu sau nhóm vẫn có trong source đầy đủ",
+  "source_sha256": "020ba550698d318884d06adb008a26f7f0a90997c46797bf1ad2acb29196dbdf"
+}

@@ -1,0 +1,732 @@
+% !TEX program = xelatex
+% Thiết kế tham khảo Slide.tex của môn Web: Beamer Madrid, 16:9,
+% tiêu đề đỏ đô HUST, nền trắng, mã nguồn trên nền xám và số trang.
+% Biên dịch: xelatex -output-directory=.build Slide_V0_V1.tex (hai lần).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\usepackage[vietnamese]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{HustRed}{RGB}{170,29,43}
+\definecolor{DarkGray}{RGB}{45,45,45}
+\definecolor{CodeGray}{RGB}{246,246,246}
+\setbeamercolor{structure}{fg=HustRed}
+\setbeamercolor{palette primary}{bg=HustRed,fg=white}
+\setbeamercolor{palette secondary}{bg=HustRed!85!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=HustRed!70!black,fg=white}
+\setbeamercolor{frametitle}{bg=HustRed,fg=white}
+\setbeamercolor{normal text}{fg=DarkGray}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{CodeGray},
+  frame=single,
+  rulecolor=\color{gray!35},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=5pt,belowskip=5pt,
+  xleftmargin=3pt,xrightmargin=3pt
+}
+\newcommand{\src}[1]{\note{Nguồn: #1}}
+\newcommand{\key}[1]{\textcolor{HustRed}{\textbf{#1}}}
+% Số đếm và đoạn trích dùng đầu ra V0 mới, không ghi cứng số liệu cũ.
+\input{examples/swap_v0.metrics.tex}
+\input{examples/swap_v1.metrics.tex}
+\input{examples/v2/metrics.tex}
+\input{examples/v2/evaluation_rows.tex}
+
+\title[Sinh mã RISC-V]{SINH MÃ RISC-V CHO KPL}
+\subtitle{V0, V1 và V2: cải tiến bộ sinh mã RISC-V}
+\author{Sinh viên: Nguyễn Xuân Hưng\\MSSV: 20235742}
+\institute{Học phần Chương trình dịch\\Trường Công nghệ Thông tin và Truyền thông\\Đại học Bách khoa Hà Nội}
+\date{Tháng 12/2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \note{Em trình bày ba backend V0/V1/V2 cùng giữ CodeBlock. Các số đo dùng mã thực tế trên RARS.}
+\end{frame}
+
+\begin{frame}{Mục tiêu và ba phiên bản backend}
+  \begin{block}{Mục tiêu}
+    Sinh hợp ngữ RISC-V cho KPL, chạy trên RARS RV32IM và giảm các thao tác bộ nhớ không cần thiết.
+  \end{block}
+  \vspace{2mm}
+  \begin{itemize}
+    \item Giữ cùng frontend KPL và mã trung gian \texttt{CodeBlock}.
+    \item V0 ánh xạ từng opcode theo mô hình stack trong bộ nhớ.
+    \item V1 kết hợp \textbf{Stack Caching} và \textbf{Native Stack Frame}.
+    \item V2 bổ sung \textbf{Peephole Optimization} và \textbf{Instruction Selection}.
+    \item Đối chiếu kết quả và kích thước mã máy trên cùng chương trình.
+  \end{itemize}
+  \src{Frontend gốc trong kplc-complete.zip; backend V0 trong codegen.c;
+  V1 trong riscv_codegen.c, backend_analysis.c và stack_cache.c; V2 bổ sung peephole.c.}
+\end{frame}
+
+\begin{frame}{Kiến trúc chung của V0, V1 và V2}
+  \framesubtitle{Shared Frontend \& CodeBlock}
+  \begin{block}{Phần giữ nguyên}
+    Phân tích từ vựng / cú pháp / ngữ nghĩa, Symbol Table và CodeBlock KPL.
+  \end{block}
+  \vspace{3mm}
+  \begin{columns}[T]
+    \begin{column}{.30\textwidth}
+      \key{V0 -- Ánh xạ stack}
+      \small
+      \begin{itemize}
+        \item Mô phỏng stack trong RAM.
+        \item Tính địa chỉ logic tại runtime.
+        \item Dịch riêng từng Opcode.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \key{V1 -- Tối ưu backend}
+      \small
+      \begin{itemize}
+        \item Phân tích stack / nhánh.
+        \item Cache t3--t6.
+        \item Native frame và offset byte.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \key{V2 -- Gộp Opcode}
+      \small
+      \begin{itemize}
+        \item Kế thừa V1.
+        \item Nhận diện mẫu liên tiếp.
+        \item Chọn lệnh tương đương ngắn hơn.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{4mm}
+  {\small\key{Cùng mã trung gian, ba cách sinh mã RISC-V.}}
+  \src{V0: codegen.c; V1: riscv_codegen.c; V2: peephole.c và emitRoutine.}
+  \note{Cả ba giữ CodeBlock. V1 vẫn duyệt từng Opcode sau khi phân tích.
+  V2 thử gộp nhóm trước switch V1, không sửa CodeBlock hoặc chỉ số nhảy.
+  Hợp ngữ V1/V2 chỉ cần nhãn routine và đích điều khiển, không cần nhãn mỗi Opcode.}
+\end{frame}
+
+\begin{frame}{V0 -- Phương pháp sinh mã ban đầu}
+  \framesubtitle{Stack-based Code Generation}
+  \begin{itemize}
+    \item Kế thừa trình biên dịch KPL Complete.
+    \item Giữ nguyên logic phân tích từ vựng, cú pháp và ngữ nghĩa.
+    \item Sử dụng \texttt{CodeBlock} làm mã trung gian.
+    \item Ánh xạ trực tiếp từng Opcode KPL sang RISC-V.
+  \end{itemize}
+  \vspace{5mm}
+  \begin{center}
+    \small
+    \begin{tabular}{c@{\quad$\longrightarrow$\quad}c@{\quad$\longrightarrow$\quad}c}
+      \textbf{Nguồn KPL} & \textbf{CodeBlock} & \textbf{RISC-V (.s)}\\[1mm]
+      Frontend KPL & Opcode máy ngăn xếp & Mã đích cho RARS
+    \end{tabular}
+    \vspace{4mm}
+
+    \texttt{saveRiscVCode(): switch (inst->op)}
+  \end{center}
+  \vspace{2mm}
+  \key{Mục tiêu V0: ưu tiên tính đúng đắn trước khi tối ưu.}
+  \src{kplc-complete/codegen.c: initCodeBuffer, gen*, serialize,
+  saveRiscVCode và switch(inst->op).}
+  \note{Thời lượng dự kiến: 25 giây.
+  Ở phiên bản V0, em sử dụng phương pháp ánh xạ trực tiếp tập lệnh của
+  máy ngăn xếp KPL sang RISC-V. Sau khi chương trình được phân tích và
+  sinh mã trung gian trong CodeBlock, hàm saveRiscVCode() duyệt từng
+  Opcode để sinh nhóm lệnh RISC-V tương ứng. Mục tiêu của V0 là ưu tiên
+  tính đúng đắn của mã đích trước khi thực hiện tối ưu.}
+\end{frame}
+
+\begin{frame}[fragile]{V0 -- Cơ chế sinh mã}
+  \framesubtitle{Stack Memory Mapping \& Opcode Translation}
+  \begin{columns}[T]
+    \begin{column}{.45\textwidth}
+      \key{Tổ chức bộ nhớ}\par\smallskip
+      {\fontsize{7.8}{9.2}\selectfont
+      \renewcommand{\arraystretch}{0.90}
+      \begin{tabular}{@{}lp{.69\linewidth}@{}}
+        \toprule
+        \textbf{Thanh ghi} & \textbf{Vai trò}\\
+        \midrule
+        \texttt{s0} & Địa chỉ mốc của stack\\
+        \texttt{s1} & Chỉ số logic đầu frame\\
+        \texttt{sp} & Địa chỉ đỉnh stack\\
+        \texttt{t0--t2} & Thanh ghi tính toán tạm thời\\
+        \bottomrule
+      \end{tabular}
+      \par\vspace{2mm}
+      \centerline{\textbf{Address(i) = s0 - 4i}}
+      \vspace{2mm}
+      \textbf{Frame chính SwapDemo: \VZeroMainFrameWords\ ô WORD}\par\smallskip
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Ô logic} & \textbf{Nội dung}\\
+        \midrule
+        0 & Ô kết quả hàm dành sẵn\\
+        1 & Liên kết động\\
+        2 & Địa chỉ quay về\\
+        3 & Liên kết tĩnh\\
+        4 & Biến x\\
+        5 & Biến y\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{.51\textwidth}
+      \key{Ví dụ: call WRITEI(x);}\par\smallskip
+      {\fontsize{7.7}{9}\selectfont
+      Mã máy ngăn xếp thực tế: \texttt{\VZeroReadIndex: LV 0,4} và \texttt{\VZeroWriteIndex: WRI}.\par
+      \vspace{1mm}
+      \textbf{L\VZeroReadIndex: Tính địa chỉ -- 5 lệnh}}
+\lstinputlisting[firstline=1,lastline=5,basicstyle=\ttfamily\fontsize{7.4}{8.5}\selectfont]{examples/swap_v0.lv.s}
+      {\fontsize{7.7}{9}\selectfont\textbf{Đọc giá trị -- 1 lệnh}}
+\lstinputlisting[firstline=6,lastline=6,basicstyle=\ttfamily\fontsize{7.4}{8.5}\selectfont]{examples/swap_v0.lv.s}
+      {\fontsize{7.7}{9}\selectfont\textbf{PUSH xuống stack -- 2 lệnh}}
+\lstinputlisting[firstline=7,lastline=8,basicstyle=\ttfamily\fontsize{7.4}{8.5}\selectfont]{examples/swap_v0.lv.s}
+      \centering\small\key{1 Opcode tạo 8 lệnh RISC-V}
+    \end{column}
+  \end{columns}
+  \src{kplc-complete/swap.kpl và swap\_v0.s: trích nguyên văn L\VZeroReadIndex.
+  Đầu ra -dump kiểm tra lại: \VZeroReadIndex: LV 0,4; \VZeroWriteIndex: WRI.
+  codegen.h và symtab.c: bố trí frame. Nguồn số liệu mới: examples/swap\_v0.metrics.json.}
+  \note{Thời lượng dự kiến: 35 giây.
+  Về tổ chức bộ nhớ, em mô phỏng máy ngăn xếp KPL bằng ba thanh ghi s0,
+  s1 và sp, sử dụng công thức ánh xạ địa chỉ như trên slide.
+  Ví dụ, trong chương trình Swap, Opcode LV 0,4 đọc giá trị của biến x
+  và đưa lên đỉnh stack. V0 cần tám lệnh RISC-V để thực hiện thao tác
+  này, bao gồm năm lệnh tính địa chỉ, một lệnh đọc dữ liệu và hai lệnh
+  PUSH xuống stack.
+  Các số đếm ở đây là lệnh hợp ngữ. Không nhầm frame V0 này với
+  offset âm so với fp của V1. t0--t2 phục vụ tính tạm, không giữ lâu các toán hạng.}
+\end{frame}
+
+\begin{frame}[fragile]{V0 -- Kết quả và hạn chế}
+  \framesubtitle{Evaluation \& Limitations}
+  \begin{columns}[T]
+    \begin{column}{.43\textwidth}
+      {\small\key{Thủ tục Swap trong swap.kpl}}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{7.2}{8.3}\selectfont]
+procedure Swap(var a : integer;
+               var b : integer);
+var tmp : integer;
+begin
+  tmp := a;
+  a := b;
+  b := tmp
+end;
+\end{lstlisting}
+    \end{column}
+    \begin{column}{.53\textwidth}
+      {\small\key{Mốc V0 trước tối ưu}}\par\smallskip
+      {\fontsize{8.2}{10}\selectfont
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Mã máy ngăn xếp & \textbf{\VZeroOpcodeCount\ Instruction}\\
+        Mã hợp ngữ RISC-V & \textbf{\VZeroAsmCount\ lệnh}\\
+        Mã máy sau khai triển & \textbf{\VZeroMachineBytes\ byte}\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{.46\textwidth}
+      {\fontsize{7.1}{8.3}\selectfont
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.47\linewidth}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{.49\linewidth}@{}}
+        \toprule
+        \textbf{Ưu điểm} & \textbf{Hạn chế}\\
+        \midrule
+        Dễ triển khai và kiểm chứng & Nhiều lệnh tính địa chỉ\\
+        Kế thừa compiler hiện có & Nhiều thao tác PUSH/POP\\
+        Hoán đổi tham biến chính xác & Chưa tận dụng tốt thanh ghi\\
+        Hỗ trợ thực thi trên RARS & Mã đích còn dài\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{.50\textwidth}
+      {\fontsize{7.1}{8.3}\selectfont
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Nhóm Opcode} & \textbf{Số Opcode} & \textbf{Lệnh hợp ngữ}\\
+        \midrule
+        LV & \VZeroLVCount & \VZeroLVAsm\\
+        ST & \VZeroSTCount & \VZeroSTAsm\\
+        LA & \VZeroLACount & \VZeroLAAsm\\
+        Các Opcode khác & \VZeroOtherCount & \VZeroOtherAsm\\
+        \bottomrule
+      \end{tabular}\par\vspace{1mm}
+      Chỉ tính \VZeroInsideCount\ lệnh thuộc L0--L\VZeroLastLabel, chưa gồm khởi tạo và xử lý lỗi.}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\small\key{LV, ST, LA chiếm \VZeroShare\% mã sinh từ CodeBlock.}\par
+  \fontsize{7.7}{9}\selectfont Cơ sở để V1 ưu tiên truy cập bộ nhớ và quản lý toán hạng.}
+  \src{Nguồn thống nhất: kplc-complete/swap.kpl, frontend đã khôi phục
+  từ kplc-complete.zip. Đầu ra mới lưu tại examples/swap\_v0.s,
+  swap\_v0.dump.txt, swap\_v0.bin, swap\_v0.output.txt.
+  Bảng đếm: examples/swap\_v0.metrics.json.
+  \VZeroOpcodeCount\ opcode tạo \VZeroInsideCount\ lệnh trong L0--L\VZeroLastLabel,
+  thêm 2 khởi tạo và 5 xử lý lỗi thành \VZeroAsmCount\ lệnh hợp ngữ.
+  RARS chạy input 3 và 7, in 7 và 3. Dump .text Binary đo
+  \VZeroMachineBytes\ byte, tương ứng \VZeroMachineInstructions\ lệnh máy RV32IM.}
+  \note{Thời lượng dự kiến: 30 giây.
+  Với chương trình Swap trong đề bài, V0 đã thực hiện chính xác việc
+  hoán đổi hai giá trị 3 và 7. Từ \VZeroOpcodeCount\ Instruction của máy
+  ngăn xếp, bộ sinh mã tạo ra \VZeroAsmCount\ lệnh hợp ngữ RISC-V.
+  Các nhóm LV, ST và LA vẫn chiếm phần lớn mã sinh từ CodeBlock.
+  Vì vậy, ở phiên bản V1, em tập trung giảm những thao tác dư thừa
+  bằng cách tận dụng kiến trúc thanh ghi của RISC-V.
+  Khi vấn đáp: \VZeroShare\ phần trăm tính trên \VZeroInsideCount\ lệnh
+  trong các nhãn, không phải trên tổng \VZeroAsmCount.
+  Kích thước mã máy đã đo là \VZeroMachineBytes\ byte sau khai triển,
+  không lấy số lệnh hợp ngữ nhân 4 làm kích thước.
+  Các số liệu này dùng frontend gốc, không còn cơ chế gán đồng thời/SUM.
+  Số đo cả ba phiên bản được đặt ở phần Evaluation chung.}
+\end{frame}
+
+% V1 gồm đúng ba slide; các ví dụ và số đo trích từ backend hiện tại.
+\begin{frame}{V1 -- Phương pháp sinh mã cải tiến}
+  \framesubtitle{Stack Caching \& Native Stack Frame}
+  \begin{block}{Mục tiêu}
+    Giữ nguyên CodeBlock, giảm thao tác bộ nhớ và tính địa chỉ tại runtime.
+  \end{block}
+  \begin{columns}[T]
+    \begin{column}{.49\textwidth}
+      \small
+      \begin{itemize}
+        \item Giữ logic frontend KPL và các Opcode trung gian.
+        \item \textbf{Phân tích trước}: metadata, độ sâu stack và các nhánh.
+        \item \textbf{Stack Caching}: toán hạng trong t3--t6; có spill và flush.
+        \item \textbf{Native Frame}: fp và offset byte, dành đủ chỗ trước khi chạy.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \centering
+      {\fontsize{8}{9.3}\selectfont\renewcommand{\arraystretch}{.94}
+      \begin{tabular}{c}
+        \textbf{KPL Source Code}\\
+        Phân tích từ vựng / cú pháp / ngữ nghĩa\\[1mm]
+        $\downarrow$\\
+        \textbf{CodeBlock -- giữ nguyên}\\[1mm]
+        $\downarrow$\\
+        Metadata + phân tích stack / nhánh\\
+        Xác định frameWords và maxDepth\\[1mm]
+        $\downarrow$\\
+        Duyệt Opcode + quản lý cache\\
+        Tính offset byte, tạo native frame\\[1mm]
+        $\downarrow$\\
+        \textbf{RISC-V chạy trên RARS}
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+  \src{main.c; parser.c: routinesCapture trước cleanSymTab; routine_info.c;
+  backend_analysis.c: planRoutine; riscv_codegen.c: riscvWriteCode, emitRoutine.
+  learning/swap và slides/examples: hai backend sinh cùng 34 Opcode.}
+  \note{Khoảng 30 giây. V1 vẫn dịch từng Opcode trong CodeBlock. Điểm mới là
+  phân tích trước khi phát mã, rồi dùng trạng thái cache để chọn nhóm lệnh phù hợp.
+  Metadata lưu kích thước frame, tham số VAR và phạm vi cha. Phân tích tính độ sâu
+  stack lớn nhất và trạng thái tại nhãn. Compiler chưa chạy dữ liệu đầu vào ở bước này.
+  Không còn parser phát trực tiếp RISC-V. File hợp ngữ hiện không có comment,
+  và nhãn chỉ dùng tại đầu thủ tục hoặc đích nhảy thực sự.}
+\end{frame}
+
+\begin{frame}[fragile]{V1 -- Cơ chế tối ưu}
+  \begin{columns}[T]
+    \begin{column}{.47\textwidth}
+      {\small\key{1. Stack Caching}}
+      {\fontsize{7.5}{8.7}\selectfont
+      \begin{itemize}
+        \item t3--t6 giữ toán hạng; lấy ra theo LIFO.
+        \item \textbf{Spill}: hết thanh ghi, ghi giá trị mới vào RAM.
+        \item \textbf{Flush}: ghi cache về ô chuẩn trước lời gọi / nhánh.
+      \end{itemize}
+      \renewcommand{\arraystretch}{.87}
+      \begin{tabular}{@{}cll@{}}
+        \toprule
+        \textbf{Giá trị} & \textbf{V0} & \textbf{V1: ví dụ 6 hằng}\\
+        \midrule
+        60 (đỉnh) & RAM & RAM (spill)\\
+        50 & RAM & RAM (spill)\\
+        40 & RAM & t6\\
+        30 & RAM & t5\\
+        20 & RAM & t4\\
+        10 & RAM & t3\\
+        \bottomrule
+      \end{tabular}\par\vspace{1.5mm}
+      Ô chuẩn của toán hạng i, bắt đầu từ 0:\\[1mm]
+      \texttt{fp - 4(frameWords + i)}\\[1mm]
+      Dành maxDepth ô; số ô này không phải số lần spill.}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      {\small\key{2. Native Stack Frame}}
+      {\fontsize{7.5}{8.7}\selectfont
+      \begin{itemize}
+        \item fp trỏ ô logic 0; giữ q theo WORD.
+        \item Đổi q thành offset byte -4q khi sinh mã.
+        \item Frame = align16(4(frameWords + maxDepth)).
+      \end{itemize}
+      V0: \texttt{Address = s0 - 4(s1 + q)}\\[1mm]
+      V1: \texttt{Address = fp - 4q}\\[2mm]
+      \textbf{Thực tế Swap: LV 0,4}\par}
+\lstinputlisting[basicstyle=\ttfamily\fontsize{8.2}{9.2}\selectfont,aboveskip=3pt,belowskip=3pt]{examples/swap_v1.lv.s}
+      {\fontsize{7.6}{8.8}\selectfont
+      V0: 8 lệnh $\rightarrow$ V1: 1 lệnh (giảm 87,5\%).\\
+      Điều kiện: p=0, còn cache, offset vừa immediate.\par\vspace{2mm}
+      \textbf{Flush trước call Swap(x,y):}\par}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{8}{9}\selectfont,aboveskip=3pt,belowskip=3pt]
+sw t3, -40(fp)
+sw t4, -44(fp)
+\end{lstlisting}
+      {\fontsize{7.5}{8.7}\selectfont
+      Cất địa chỉ x/y để truyền VAR; chưa hết thanh ghi.}
+    \end{column}
+  \end{columns}
+  \src{stack_cache.c: cachePush, cacheCommit, cachePop, cacheFlush, cacheResize.
+  swap_v1.s: chuỗi truyền đối số và LV khi in x. Bảng 6 hằng là ví dụ giải thích;
+  Swap thực tế chỉ dùng tối đa hai thanh ghi cache đồng thời.}
+  \note{Khoảng 45 giây. Spill do hết thanh ghi, còn flush do cần một trạng thái
+  bộ nhớ thống nhất. Swap không có spill do hết cache, nhưng có hai sw trước CALL
+  để lưu địa chỉ x/y. Với main, frameWords=6 và hai đối số ở vị trí i=4,5 nên
+  ô chuẩn là fp-40 và fp-44. maxDepth main=6, Swap=2; hai frame đều là 48 byte.
+  Các vị trí INT 4 dành sẵn không chiếm thanh ghi. Không suy ra số spill bằng
+  maxDepth trừ bốn. Phân tích stack đếm toán hạng cùng tồn tại, không đếm tổng hằng.
+  Bảng sáu hằng là minh họa cơ chế; mã LV và flush trích từ đầu ra thật.}
+\end{frame}
+
+\begin{frame}[fragile]{V1 -- So sánh mã thực tế trong Swap}
+  \relax
+  {\fontsize{8.4}{9.6}\selectfont
+  \textbf{KPL:} \texttt{tmp := a;}\quad
+  \textbf{IR giữ nguyên:} \texttt{LA 0,6; LV 0,4; LI; ST}}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{.62\textwidth}
+      {\small\key{V0: 23 lệnh RISC-V}}
+      \begin{columns}[T,onlytextwidth]
+        \begin{column}{.48\linewidth}
+          \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.8}\selectfont,aboveskip=3pt,belowskip=3pt]{examples/swap_v0.tmp.part1.s}
+        \end{column}
+        \begin{column}{.48\linewidth}
+          \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.8}\selectfont,aboveskip=3pt,belowskip=3pt]{examples/swap_v0.tmp.part2.s}
+        \end{column}
+      \end{columns}
+    \end{column}
+    \begin{column}{.34\textwidth}
+      {\small\key{V1: 4 lệnh RISC-V}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{7.5}{8.7}\selectfont,aboveskip=3pt,belowskip=3pt]{examples/swap_v1.tmp.s}
+      \vspace{1mm}
+      {\small\key{Giảm \SwapTmpReduction\% số lệnh}}\par\smallskip
+      {\fontsize{7.4}{8.6}\selectfont
+      t3 giữ địa chỉ tmp.\\[1mm]
+      t4 nhận địa chỉ x từ a, rồi đọc x.\\[1mm]
+      Lệnh sw cuối ghi giá trị vào tmp.}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\fontsize{7.6}{8.7}\selectfont\renewcommand{\arraystretch}{.95}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    \textbf{Phiên bản} & \textbf{Opcode KPL} & \textbf{Lệnh RISC-V} & \textbf{lw} & \textbf{sw} & \textbf{Cập nhật sp}\\
+    \midrule
+    V0 & 4 & 23 & 5 & 4 & 3\\
+    V1 & 4 & 4 & 2 & 1 & 0\\
+    \bottomrule
+  \end{tabular*}\par\vspace{1mm}
+  Trích đầu ra thật của cùng swap.kpl; chỉ tính câu gán, chưa gồm cấp / thu hồi frame.}
+  \src{examples/swap_v0.s: L3--L6. examples/swap_v1.s: bốn lệnh bắt đầu
+  bằng addi t3, fp, -24 trong kpl_proc_SWAP_1. Đoạn trích lưu ở
+  swap_v0.tmp.part1.s, swap_v0.tmp.part2.s, swap_v1.tmp.s.}
+  \note{Khoảng 30 giây. Ví dụ dùng chính Swap thay cho phép cộng giả định.
+  a là tham biến nên ô tham số a chứa địa chỉ x. LA lấy địa chỉ tmp, LV lấy
+  nội dung a, LI đọc x, ST ghi vào tmp. V0 cần 23 lệnh còn V1 chỉ cần bốn.
+  Hai lw của V1 vẫn cần để đi qua tham biến; lệnh sw là phép gán, không phải spill.
+  Mức giảm 82,6 phần trăm chỉ áp dụng câu này, không đại diện toàn chương trình.}
+\end{frame}
+
+% Ba slide V2 ngay sau V1, trước hai slide Evaluation.
+\begin{frame}[fragile]{V2 -- Phương pháp tối ưu mã}
+  \framesubtitle{Peephole Optimization \& Pattern Matching}
+  {\fontsize{8.1}{9.4}\selectfont
+  Giữ frontend, CodeBlock và backend V1. Nhận diện nhóm Opcode để sinh mã ngắn hơn.}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{.45\textwidth}
+      \centering
+      {\fontsize{7.3}{8.2}\selectfont\renewcommand{\arraystretch}{.88}
+      \begin{tabular}{c}
+        \textbf{V1}\\[1mm]
+        KPL Source\\
+        $\downarrow$\\
+        Frontend KPL\\
+        $\downarrow$\\
+        CodeBlock\\
+        $\downarrow$\\
+        Metadata \& Stack / Branch Analysis\\
+        $\downarrow$\\
+        Sinh mã từng Opcode\\
+        $\downarrow$\\
+        RISC-V Assembly
+      \end{tabular}}
+    \end{column}
+    \begin{column}{.51\textwidth}
+      \centering
+      {\fontsize{7.3}{8.2}\selectfont\renewcommand{\arraystretch}{.88}
+      \begin{tabular}{c}
+        \textbf{V2}\\[1mm]
+        KPL Source\\
+        $\downarrow$\\
+        Frontend KPL\\
+        $\downarrow$\\
+        CodeBlock\\
+        $\downarrow$\\
+        Metadata \& Stack / Branch Analysis\\
+        $\downarrow$\\
+        \key{Pattern Matching -- mới}\\
+        $\downarrow$\\
+        Sinh theo nhóm / fallback V1\\
+        $\downarrow$\\
+        Optimized RISC-V Assembly
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{.52\textwidth}
+      {\fontsize{7.3}{8.5}\selectfont\textbf{Trích luồng điều khiển trong emitRoutine()}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.8}{7.5}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/emit_loop_excerpt.c}
+    \end{column}
+    \begin{column}{.44\textwidth}
+      {\fontsize{7.4}{8.6}\selectfont
+      \begin{itemize}
+        \item Không có đích nhảy ở giữa nhóm.
+        \item Giữ tác động stack và thứ tự thực hiện.
+        \item Không sửa Instruction hoặc chỉ số CodeBlock.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\fontsize{8}{9.2}\selectfont\key{V1 tối ưu từng Opcode, V2 tối ưu cả nhóm Opcode.}}
+  \src{V2 riscv_codegen.c: tryOptimize trong emitRoutine; peephole.c: canOptimizeRange,
+  tryOptimize. Đoạn C giữ nguyên các dòng điều khiển, lược riêng khối kiểm tra depth.
+  Toàn đoạn gốc: examples/v2/emit_loop_full.c; số dòng và SHA-256: C_excerpt_source.json.}
+  \note{35 giây. Em giữ CodeBlock để kế thừa phân tích stack, nhánh và cách gọi đã có của V1.
+  Tại mỗi vị trí, em thử nhận diện một nhóm Opcode liên tiếp và kiểm tra điều kiện an toàn.
+  Nếu khớp, backend sinh mã cho cả nhóm rồi bỏ qua lượt dịch riêng của các Opcode ấy;
+  nội dung CodeBlock và địa chỉ nhảy vẫn giữ nguyên. Nếu không khớp, backend dùng V1.
+  Vòng for tự tăng một nên code dùng consumed-1. Các mẫu dài được thử trước.}
+\end{frame}
+
+\begin{frame}[fragile]{V2 -- Các kỹ thuật tối ưu}
+  \framesubtitle{Constant Folding, Instruction Selection \& Strength Reduction}
+  \begin{columns}[T]
+    \begin{column}{.31\textwidth}
+      {\fontsize{8}{9.1}\selectfont\key{1. Constant Folding}}\par\smallskip
+      {\fontsize{7.5}{8.6}\selectfont\texttt{x := 10 + 20;}\par
+      Mẫu thực tế: \texttt{LA; LC; LC; AD; ST}\par\smallskip
+      \textbf{V1}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/constant/v1.s}
+      {\fontsize{7.5}{8.6}\selectfont\textbf{V2}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/constant/v2.s}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      {\fontsize{8}{9.1}\selectfont\key{2. Instruction Selection}}\par\smallskip
+      {\fontsize{7.5}{8.6}\selectfont\texttt{x := y + 10;}\par
+      Mẫu: \texttt{LC 10; AD}\par\smallskip
+      \textbf{V1 -- đoạn tính}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/immediate/v1.core.s}
+      {\fontsize{7.5}{8.6}\selectfont\textbf{V2 -- đoạn tính}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/immediate/v2.core.s}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      {\fontsize{8}{9.1}\selectfont\key{3. Strength Reduction}}\par\smallskip
+      {\fontsize{7.5}{8.6}\selectfont\texttt{x := y * 4;}\par
+      Mẫu: \texttt{LC 4; ML}\par\smallskip
+      \textbf{V1 -- đoạn tính}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/strength/v1.core.s}
+      {\fontsize{7.5}{8.6}\selectfont\textbf{V2 -- đoạn tính}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{6.9}{7.7}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/strength/v2.core.s}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\fontsize{7.4}{8.6}\selectfont\renewcommand{\arraystretch}{.95}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    \textbf{Kỹ thuật} & \textbf{Phạm vi đếm trong mã thực tế} & \textbf{V1} & \textbf{V2}\\
+    \midrule
+    Gộp hằng + ghi trực tiếp & Cả câu \texttt{x := 10 + 20} & 5 & 2\\
+    Chọn immediate & Riêng \texttt{LC 10; AD} & 2 & 1\\
+    Dịch trái thay nhân & Riêng \texttt{LC 4; ML} & 2 & 1\\
+    \bottomrule
+  \end{tabular*}\par\vspace{.5mm}
+  Mã trích đã chạy RARS. Gộp hằng tại compile time, addi dùng immediate signed 12 bit, nhân $2^n$ dùng slli.}
+  \src{V2 peephole.c: foldPair, tryConstantFolding, tryImmediateOptimization,
+  tryStrengthReduction, tryMemoryFusion, tryBranchFusion. Các ca fold_add,
+  immediate, strength_pos trong examples/v2. Đoạn tính là dòng con trích nguyên văn
+  trong cả câu gán. Constant Folding thực tế kết hợp fusion, không trình bày mã giả định li t4,30.}
+  \note{35 giây. Em tính trước phép toán chỉ có hằng số để bỏ phép tính ở runtime.
+  Với cộng một hằng nhỏ, backend chọn addi thay cho li và add.
+  Với nhân lũy thừa hai, backend chọn slli và vẫn giữ ngữ nghĩa 32 bit.
+  Trong ca gán hằng thực tế, V2 kết hợp ghi trực tiếp nên cả câu giảm từ năm xuống hai lệnh.
+  Không fold chia 0/INT_MIN chia -1; không thay phép chia signed bằng dịch phải.
+  Cả câu x:=y+10 và x:=y*4 mỗi câu còn 4 lệnh; không lấy riêng đoạn tính làm số lệnh cả câu.}
+\end{frame}
+
+\begin{frame}[fragile]{V2 -- So sánh mã thực tế trong Swap}
+  \framesubtitle{Instruction Fusion \& Generated Code Comparison}
+  {\fontsize{8}{9.1}\selectfont
+  \textbf{KPL:} \texttt{tmp := a;}\quad
+  \textbf{IR:} \texttt{3: LA 0,6; 4: LV 0,4; 5: LI; 6: ST}}
+  \begin{columns}[T]
+    \begin{column}{.47\textwidth}
+      {\fontsize{7.8}{9}\selectfont\key{V1 -- 4 lệnh}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.6}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/swap_tmp/v1.s}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      {\fontsize{7.8}{9}\selectfont\key{V2 -- 3 lệnh}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.6}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/swap_tmp/v2.s}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\fontsize{8}{9.1}\selectfont
+  \textbf{KPL:} \texttt{call WRITEI(x);}\quad\textbf{IR:} \texttt{27: LV 0,4; 28: WRI}}
+  \begin{columns}[T]
+    \begin{column}{.47\textwidth}
+      {\fontsize{7.8}{9}\selectfont\key{V1 -- 4 lệnh}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.6}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/write/v1.s}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      {\fontsize{7.8}{9}\selectfont\key{V2 -- 3 lệnh}}
+      \lstinputlisting[basicstyle=\ttfamily\fontsize{7}{7.6}\selectfont,aboveskip=2pt,belowskip=2pt]{examples/v2/snippets/write/v2.s}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\fontsize{7.2}{8.2}\selectfont\renewcommand{\arraystretch}{.90}
+  \noindent\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    \textbf{Câu lệnh} & \textbf{V0} & \textbf{V1} & \textbf{V2} & \textbf{Giảm V2/V1}\\
+    \midrule
+    \texttt{tmp := a} & 23 & 4 & 3 & 25,0\%\\
+    \texttt{x := READI} & 14 & 5 & 3 & 40,0\%\\
+    \texttt{call WRITEI(x)} & 12 & 4 & 3 & 25,0\%\\
+    \bottomrule
+  \end{tabular*}}\par\vspace{.5mm}
+  {\fontsize{7.2}{8.2}\selectfont\key{Gộp Opcode giúp bỏ thanh ghi địa chỉ và lệnh mv trung gian.}}
+  \src{Cùng SwapDemo: examples/v2/swap/v0.s, v1.s, v2.s và .ir.txt.
+  Snippet swap_tmp, write, read đã kiểm tra xuất hiện trong hợp ngữ mới.
+  Chỉ đếm lệnh của câu, chưa tính cấp/thu hồi frame.}
+  \note{35 giây. Em dùng tiếp SwapDemo để so sánh ba phiên bản trên cùng bài toán.
+  Với tmp:=a, V2 ghi trực tiếp vào offset của tmp và vẫn giữ hai lần đọc qua tham biến.
+  Với WRITEI, backend nạp thẳng vào a0 nên bỏ được một lệnh chuyển thanh ghi.
+  Tương tự, nhóm LA;RI;ST ghi thẳng kết quả nhập từ a0 vào x, giảm từ năm xuống ba lệnh.
+  Ba nhóm này có tác động stack bằng 0, nên không làm mất các toán hạng đã có trước nhóm.
+  Trong Swap, hai lần nhập, câu tmp:=a và hai lần in là 5 nhóm, xử lý tổng 14 Opcode.}
+\end{frame}
+
+\begin{frame}{Evaluation -- So sánh V0, V1 và V2}
+  \framesubtitle{SwapDemo on RARS 1.6 -- RV32IM}
+  \begin{columns}[T]
+    \begin{column}{.55\textwidth}
+      {\fontsize{8.2}{9.5}\selectfont\key{Cùng swap.kpl, input 3 và 7}}\par\smallskip
+      {\fontsize{7.5}{8.8}\selectfont
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Chỉ tiêu} & \textbf{V0} & \textbf{V1} & \textbf{V2}\\
+        \midrule
+        Instruction KPL & \VZeroOpcodeCount & \VOneOpcodeCount & \VTwoOpcodeCount\\
+        Lệnh hợp ngữ & \VZeroAsmCount & \VOneAsmCount & \VTwoAsmCount\\
+        Lệnh máy & \VZeroMachineInstructions & \VOneMachineInstructions & \VTwoMachineInstructions\\
+        Kích thước .text & \VZeroMachineBytes\ B & \VOneMachineBytes\ B & \VTwoMachineBytes\ B\\
+        Output & 7,3 & 7,3 & 7,3\\
+        \bottomrule
+      \end{tabular}\par\vspace{3mm}
+      \textbf{Giảm kích thước mã máy}\par\smallskip
+      V1 so V0: \textbf{\SwapTextReduction\%}\\[1mm]
+      V2 so V1: \textbf{\VTwoReductionOne\%}\\[1mm]
+      V2 so V0: \textbf{\VTwoReductionZero\%}\par\vspace{3mm}
+      V2 xử lý \VTwoGroupedOpcodes\ Opcode theo \VTwoGroupCount\ nhóm.\\
+      CodeBlock vẫn giữ nguyên \VTwoOpcodeCount\ Instruction.}
+    \end{column}
+    \begin{column}{.41\textwidth}
+      {\fontsize{8.2}{9.5}\selectfont\key{Vùng .text sau khai triển}}\par\vspace{3mm}
+      {\fontsize{8.1}{9.3}\selectfont
+      V0\hfill\VZeroMachineBytes\ B\par\vspace{1mm}
+      {\color{gray!60}\rule{\linewidth}{6mm}}\par\vspace{3mm}
+      V1\hfill\VOneMachineBytes\ B\par\vspace{1mm}
+      \pgfmathsetlengthmacro{\VOneBarWidth}{(\VOneMachineBytes/\VZeroMachineBytes)*\linewidth}
+      {\color{HustRed!45}\rule{\VOneBarWidth}{6mm}}\par\vspace{3mm}
+      V2\hfill\VTwoMachineBytes\ B\par\vspace{1mm}
+      \pgfmathsetlengthmacro{\VTwoBarWidth}{(\VTwoMachineBytes/\VZeroMachineBytes)*\linewidth}
+      {\color{HustRed}\rule{\VTwoBarWidth}{6mm}}\par\vspace{4mm}
+      {\Large\key{V2 giảm \VTwoReductionOne\%}}\par\smallskip
+      so với V1 trên SwapDemo.}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  {\fontsize{7.4}{8.6}\selectfont
+  Đo Binary .text sau khai triển pseudo-instruction. Chưa đo thời gian thực thi.}
+  \src{Kết quả chạy mới: examples/v2/swap/metrics.json, .s, .text.bin,
+  .run.stdout.txt; toàn bộ lệnh trong examples/v2/commands.json. V0/V1 giữ các baseline
+  đã xác nhận 716/272 byte. Nguồn và IR giống nhau cho cả ba backend.}
+  \note{Cả ba in đúng 7,3 từ input 3,7. V2 còn 61 lệnh máy, 244 byte.
+  5 nhóm xử lý 14 Opcode không đồng nghĩa xóa 14 Instruction khỏi CodeBlock.
+  Mức giảm tổng so V0 còn bao gồm các khác biệt của V1 như bỏ handler không dùng.
+  Giảm kích thước không tự chứng minh tốc độ tăng tương ứng.}
+\end{frame}
+
+\begin{frame}{Kết luận}
+  \framesubtitle{Progressive RISC-V Backend Optimization}
+  \begin{columns}[T]
+    \begin{column}{.30\textwidth}
+      \key{V0 -- Stack-based}
+      \small
+      \begin{itemize}
+        \item Mô phỏng máy ngăn xếp.
+        \item Ánh xạ từng Opcode.
+        \item Ưu tiên chạy đúng.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \key{V1 -- Cache \& Frame}
+      \small
+      \begin{itemize}
+        \item Tận dụng thanh ghi.
+        \item Giảm push/pop RAM.
+        \item Tính trước byte offset.
+      \end{itemize}
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \key{V2 -- Peephole}
+      \small
+      \begin{itemize}
+        \item Nhận diện nhóm Opcode.
+        \item Gộp hằng, chọn lệnh.
+        \item Bỏ thao tác trung gian.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  {\small\key{Swap: 716 B thành 272 B, rồi 244 B. Giữ nguyên 34 Opcode KPL.}\par}
+  \vspace{2mm}
+  {\fontsize{7.8}{9}\selectfont
+  Giữ frontend và mã trung gian, từng bước cải tiến chất lượng mã RISC-V.\par}
+  \vspace{4mm}
+  \centering
+  {\Large\color{HustRed}\bfseries Em cảm ơn thầy đã lắng nghe\par}
+  \src{Ba backend hiện tại, kết quả kiểm thử và các hạn chế trong kplc-v2/docs/THIET_KE_V2.md.}
+\end{frame}
+
+\end{document}

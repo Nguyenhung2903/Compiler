@@ -1,0 +1,45 @@
+\section{So sánh kích thước mã RISC-V}
+\subsection{Các phiên bản}
+\par
+{\small\begin{tabularx}{\linewidth}{|p{12mm}|Y|p{48mm}|}\hline
+\rowcolor{TableHead}\textbf{Bản}&\textbf{Thuật toán}&\textbf{Cách chọn bản}\\\hline
+V0 & Ánh xạ riêng từng Opcode, stack RAM, địa chỉ logic & Chạy kplc trong kplc-complete\\\hline
+V1 & Phân tích stack/nhánh; cache t3--t6; native frame và offset byte & Chạy kplc trong kplc-v1\\\hline
+V2 & Kế thừa V1; peephole, gộp hằng, immediate, strength, fusion bộ nhớ/I/O/nhánh & Chạy kplc trong kplc-v2; -no-opt để dùng đường V1\\\hline
+\end{tabularx}}
+Các phiên bản nhận cùng source và CodeBlock.
+
+\subsection{Kích thước mã}
+Đo \textbf{Binary của vùng .text sau RARS khai triển pseudo-instruction}; mỗi lệnh máy RV32IM chiếm 4 byte. Không tính .data, vùng stack hay thời gian chạy. Số liệu được ghi nhận ngày 28/12/2026.
+
+\par
+{\small\begin{tabularx}{\linewidth}{|Y|>{\raggedleft\arraybackslash}p{18mm}|>{\raggedleft\arraybackslash}p{18mm}|>{\raggedleft\arraybackslash}p{18mm}|>{\raggedleft\arraybackslash}p{30mm}|}\hline
+\rowcolor{TableHead}\textbf{Chương trình}&\textbf{V0 (B)}&\textbf{V1 (B)}&\textbf{V2 (B)}&\textbf{Giảm V0→V2}\\\hline
+\SizeRows
+\end{tabularx}}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=42mm,ybar,bar width=4pt,ymin=0,ymax=3500,
+ ylabel={Kích thước .text (byte)},ylabel style={font=\footnotesize},
+ symbolic x coords={Swap,Hang,Cong,Nhan,Luong,GiaiThua,Mang,SL},xtick=data,
+ xticklabels={Swap,Hằng,Cộng,Nhân,Luồng,Giai thừa,Mảng 3D,Static link},
+ tick label style={font=\scriptsize},legend style={at={(.02,.98)},anchor=north west,legend columns=3,font=\small,draw=none},
+ ymajorgrids=true,grid style={gray!18},axis line style={gray!60},enlarge x limits=.08]
+\addplot[fill=red!55!black,draw=none] coordinates {(Swap,716)(Hang,200)(Cong,276)(Nhan,276)(Luong,1204)(GiaiThua,908)(Mang,3124)(SL,764)};
+\addplot[fill=blue!55!gray,draw=none] coordinates {(Swap,272)(Hang,92)(Cong,112)(Nhan,112)(Luong,384)(GiaiThua,368)(Mang,1696)(SL,300)};
+\addplot[fill=green!45!black,draw=none] coordinates {(Swap,244)(Hang,76)(Cong,96)(Nhan,96)(Luong,352)(GiaiThua,356)(Mang,1620)(SL,288)};
+\legend{V0,V1,V2}
+\end{axis}\end{tikzpicture}
+\captionof{figure}{So sánh tám chương trình trên cùng dữ liệu đã lưu.}
+\end{center}
+Tổng là tổng byte của tám chương trình. Swap giữ 34 Opcode; số lệnh hợp ngữ là 177/68/61, số lệnh máy là 179/68/61. Mã Binary và kết quả từng ca nằm trong evidence/.
+
+\subsection{Phân tích cải tiến}
+\textbf{V1:} cache giảm push/pop RAM; native frame tính trước offset byte. Ví dụ LV 0,4 giảm 8→1 lệnh ở mục 2.4. Với tmp := a trong Swap, V0/V1/V2 lần lượt cần 23/4/3 lệnh; V2 bỏ lệnh tạo địa chỉ tmp nhờ sw dùng offset trực tiếp. V1 đồng bộ cache trước CALL và tại các ranh giới nhánh để giữ cùng giá trị trên mọi đường đi.
+
+\textbf{V2:} emitRoutine gọi tryOptimize trước switch; khớp mẫu thì sinh mã nhóm và bỏ qua các Opcode đã xử lý, không khớp thì dùng V1. canOptimizeRange cấm điểm nhập nhánh giữa mẫu; từng mẫu kiểm tra kind và immediate. WRITEI(x) nạp thẳng a0 (4→3 lệnh); READI vào x ghi thẳng a0 (5→3), giữ thứ tự ecall. Gộp compare/FJ chỉ dùng khi bảo đảm tầm nhánh.
+
+Swap giảm 62,0\% từ V0 đến V1 và thêm 10,3\% từ V1 đến V2. Mức giảm còn gồm tổ chức routine và handler. Chỉ đo kích thước, chưa kết luận tốc độ tăng tương ứng.
+\source{evidence/all\_results.json, các tệp .text.bin và snippets; source V1/V2 và docs/THIET\_KE\_V2.md.}
+\label{main-last-page}
+\nextpage

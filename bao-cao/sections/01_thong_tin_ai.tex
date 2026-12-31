@@ -1,0 +1,36 @@
+\thispagestyle{plain}
+\begin{center}
+{\small ĐẠI HỌC BÁCH KHOA HÀ NỘI\\TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\par
+Học phần: Chương trình dịch\par\vspace{3pt}
+{\Large\bfseries BÁO CÁO: SINH MÃ RISC-V\\CHO NGÔN NGỮ KPL}\par
+\vspace{3pt}{\normalsize V0: ánh xạ stack; V1: cache và native frame; V2: peephole}
+\end{center}
+{\small
+\begin{tabularx}{\linewidth}{|p{32mm}|Y|}\hline
+\rowcolor{TableHead}\textbf{Thông tin}&\textbf{Nội dung}\\\hline
+Họ và tên & Nguyễn Xuân Hưng\\\hline
+MSSV & 20235742\\\hline
+Lớp / mã lớp & 171162\\\hline
+Email & \href{mailto:hung.nx235742@sis.hust.edu.vn}{hung.nx235742@sis.hust.edu.vn}\\\hline
+Link kho mã (Git) & \url{https://github.com/Nguyenhung2903/Compiler}\\\hline
+Ngày nộp & 31/12\\\hline
+\end{tabularx}}
+
+\section{Phân công giữa AI và sinh viên}
+Sinh viên đề xuất hướng ánh xạ từng Opcode sang RISC-V ở V0 và hướng cải tiến bằng Stack Caching kết hợp Native Stack Frame ở V1; AI hỗ trợ phân tích và triển khai mã nguồn theo các hướng này. Sinh viên trực tiếp kiểm thử và kiểm tra kết quả chương trình. Với V2, sinh viên lựa chọn hướng Peephole Optimization và Instruction Selection từ các phương án phát triển do AI đề xuất, sau đó sử dụng AI để hỗ trợ triển khai. Bảng dưới trình bày vai trò cụ thể của sinh viên và AI trong từng hạng mục.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{|p{24mm}|Y|Y|Y|}
+\hline
+\rowcolor{TableHead}\textbf{Hạng mục}&\textbf{AI hỗ trợ}&\textbf{Quyết định / điều chỉnh thực tế}&\textbf{Minh chứng}\\\hline
+Thanh ghi, frame & Đề xuất quy ước, giải thích offset & Giữ cache t3--t6; dùng frame và static link của backend hiện tại & \code{stack_cache.c}; P2, P4\\\hline
+Biểu thức & Cài đặt cache, số học, so sánh & Phân biệt giá trị và địa chỉ; giải thích spill/flush & \code{binary()}; P4\\\hline
+Sinh mã rẽ nhánh, vòng lặp & Hỗ trợ dịch J/FJ sang lệnh nhảy RISC-V & Kiểm tra điều kiện, nhãn và đồng bộ cache tại các nhánh & \code{emitRoutine()}; P5\\\hline
+Gọi và tham số & Hỗ trợ native frame, staging, VAR & Ưu tiên chạy đúng Swap; theo dõi địa chỉ x, y & \code{prologue()}; P6\\\hline
+Vào/ra & Sinh ecall theo RARS & Dùng a7 chọn dịch vụ, a0 nhận/truyền dữ liệu & Các case RI/WRI; P7\\\hline
+Các phiên bản & Hỗ trợ phát triển V0/V1/V2 & Xác định baseline V0; chọn hướng peephole cho V2 & P1, P2, P3, P8\\\hline
+Kiểm tra kết quả & Tự động hóa đối chiếu, ghi số đo & Sinh viên chạy Swap; AI lưu kết quả hồi quy, IR và Binary & \path{evidence/}; P7\\\hline
+
+\end{tabularx}}
+
+\nextpage
